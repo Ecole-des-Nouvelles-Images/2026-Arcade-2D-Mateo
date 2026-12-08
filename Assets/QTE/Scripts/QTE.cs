@@ -31,6 +31,7 @@ public class QTE : MonoBehaviour
         // TODO: QTE evaluation
         
         Debug.Log("performed QTE!!!");
+        Destroy(gameObject);
         return 0;
     }
 }
