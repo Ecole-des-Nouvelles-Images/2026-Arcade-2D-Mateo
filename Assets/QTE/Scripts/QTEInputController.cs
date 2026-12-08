@@ -12,6 +12,11 @@ public class QTEInputController : MonoBehaviour
       public void OnAction2(InputAction.CallbackContext ctxt)
       {
           if (ctxt.performed) QTEManager.OnKeybindPressed(1);
+      }      
+      
+      public void OnAction3(InputAction.CallbackContext ctxt)
+      {
+          if (ctxt.performed) QTEManager.OnKeybindPressed(2);
       }
       
       // TODO: all 12 actions (crashout)
