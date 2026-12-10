@@ -9,6 +9,10 @@ public class QTE : MonoBehaviour
 {
     public QTEData data;
     [SerializeField] private int[] _timingPoints = new int[5];
+    
+    [Header("Perf texts")]
+    [SerializeField] private GameObject[] _perfTexts = new GameObject[5];
+    [SerializeField] private Transform _perfParent;
 
     private enum FrameTimings
     {
@@ -29,12 +33,6 @@ public class QTE : MonoBehaviour
     {
         SpriteRenderer = GetComponent<SpriteRenderer>();
         Animator = GetComponent<Animator>();
-    }
-    
-    private void Start()
-    {
-        // For debug, to make sure QTE works
-        // DOTween.Sequence().Append(transform.DOScale(Vector2.one * .1f, 5)).SetEase(Ease.InSine).OnComplete(Miss);
     }
 
     private void OnDestroy()
@@ -65,6 +63,7 @@ public class QTE : MonoBehaviour
             FrameTimings timing = timings[i];
             _frameCount -= (int)timing;
             if (_frameCount > 0) continue;
+            
             
             return _timingPoints[i];
         }

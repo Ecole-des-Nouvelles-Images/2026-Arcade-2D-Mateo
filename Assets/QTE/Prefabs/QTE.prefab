@@ -80,7 +80,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::QTE
   data: {fileID: 0}
-  _timingPoints: 0000000000000000000000000000000000000000i
+  _timingPoints: 010000000200000003000000050000000a000000i
 --- !u!212 &3633326676900857797
 SpriteRenderer:
   serializedVersion: 3
