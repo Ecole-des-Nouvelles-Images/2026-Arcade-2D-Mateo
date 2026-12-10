@@ -21,10 +21,11 @@ public class MainMenuManager : MonoBehaviour
     [SerializeField] private GameObject _environnement2;
     [SerializeField] private GameObject _environnement3;
     [SerializeField] private int _currentEnvironnement = 0;
+
+    [SerializeField] private GameObject _healthSystem;
     
     public void Start()
     {
-       
         _mainMenuPanel.SetActive(true);
         _optionPanel.SetActive(false);
         _creditsPanel.SetActive(false);
@@ -32,6 +33,7 @@ public class MainMenuManager : MonoBehaviour
         _environnement1.SetActive(true);
         _environnement2.SetActive(false);
         _environnement3.SetActive(false);
+        _healthSystem.SetActive(false);
     }
     
 
@@ -71,6 +73,8 @@ public class MainMenuManager : MonoBehaviour
         _environnement1.SetActive(true);
         _environnement2.SetActive(false);
         _environnement3.SetActive(false);
+        _healthSystem.SetActive(true);
+        
     }
     
     public void OpenCredits()
