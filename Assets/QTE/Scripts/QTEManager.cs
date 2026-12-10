@@ -111,7 +111,7 @@ public class QTEManager : MonoBehaviour
         spawnPos += offset;
         
         GameObject qteGo = Instantiate(_qtePrefab, spawnPos, Quaternion.identity);
-        QTE qte = qteGo.GetComponent<QTE>();
+        QTE qte = qteGo.transform.GetChild(0).GetComponent<QTE>();
         
         // Assign random QTE data
         int rnd = Random.Range(0, _qteDatas.Count);
@@ -123,6 +123,6 @@ public class QTEManager : MonoBehaviour
         qte.SpriteRenderer.sortingOrder = _qteToSpawn;
         qte.Animator.runtimeAnimatorController = data.animOverride;
         
-        spawnedQTE.Add(qteGo.GetComponent<QTE>());
+        spawnedQTE.Add(qte);
     }
 }

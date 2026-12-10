@@ -14,4 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::QTEData
   keybindIndex: 2
   sprite: {fileID: 21300000, guid: 44abe8019ca571a488d6ff60136092e4, type: 3}
-  animOverride: {fileID: 0}
+  animOverride: {fileID: 22100000, guid: 620d4d0ccc74ba24899d4ea8cb90b635, type: 2}

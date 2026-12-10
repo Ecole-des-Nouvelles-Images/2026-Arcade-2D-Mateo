@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using DG.Tweening;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 public class QTE : MonoBehaviour
 {
@@ -33,7 +34,7 @@ public class QTE : MonoBehaviour
     private void Start()
     {
         // For debug, to make sure QTE works
-        DOTween.Sequence().Append(transform.DOScale(Vector2.one * .1f, 5)).SetEase(Ease.InSine).OnComplete(Miss);
+        // DOTween.Sequence().Append(transform.DOScale(Vector2.one * .1f, 5)).SetEase(Ease.InSine).OnComplete(Miss);
     }
 
     private void OnDestroy()
@@ -46,7 +47,7 @@ public class QTE : MonoBehaviour
         if (!_hasRingSpawned) return;
 
         _frameCount++;
-        Debug.Log($"qte n°{SpriteRenderer.sortingOrder}: frame {_frameCount}");
+        // Debug.Log($"qte n°{SpriteRenderer.sortingOrder}: frame {_frameCount}");
     }
 
     private void OnStartAnimFinished() => _hasRingSpawned = true;
@@ -57,15 +58,14 @@ public class QTE : MonoBehaviour
         if (!_hasRingSpawned) return - 1;
         
         ExecuteTween();
-
-        FrameTimings[] timings = Enum.GetValues(typeof(FrameTimings)).Cast<FrameTimings>().ToArray();
+        
+        FrameTimings[] timings = Enum.GetValues(typeof(FrameTimings)).Cast<FrameTimings>().Reverse().ToArray();
         for (int i = 0; i < timings.Length; i++)
         {
             FrameTimings timing = timings[i];
             _frameCount -= (int)timing;
             if (_frameCount > 0) continue;
             
-            Debug.Log("executed qte with a rating of " + timing);
             return _timingPoints[i];
         }
         
@@ -75,12 +75,32 @@ public class QTE : MonoBehaviour
 
     void Miss()
     {
-        Debug.Log("missed");
-        Destroy(gameObject);
+        _hasRingSpawned = false;
+        
+        transform.parent.DOMoveY(transform.position.y - 1f, .6f).SetEase(Ease.Linear);
+        transform.DOShakePosition(.6f, new Vector3(1, 1, 0) * .08f, 40, 90).SetEase(Ease.Linear);
+        transform.GetComponent<SpriteRenderer>().DOFade(0, .6f);
+        
+        Destroy(gameObject ,.6f);
     }
 
     void ExecuteTween()
     {
-        Destroy(gameObject);
+        _hasRingSpawned = false;
+        
+        // Freeze anim
+        GetComponent<Animator>().speed = 0;
+        
+        float randX = Random.Range(-1f, 1f);
+
+        transform.DOMoveX(transform.position.x + randX, .6f).SetEase(Ease.Linear);
+        transform.GetComponent<SpriteRenderer>().DOFade(0, .6f);
+        transform.DORotate(transform.localEulerAngles + ((randX >= 0) ? Vector3.forward * 180 : Vector3.back * 180), .6f).SetEase(Ease.Linear);
+
+        Rigidbody2D rb = gameObject.GetComponent<Rigidbody2D>();
+        rb.bodyType = RigidbodyType2D.Dynamic;
+        rb.AddForce(Vector2.up * 3, ForceMode2D.Impulse);
+        
+        Destroy(gameObject, .6f);
     }
 }
