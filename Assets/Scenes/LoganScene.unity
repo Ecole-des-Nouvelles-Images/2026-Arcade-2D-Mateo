@@ -260,6 +260,17 @@ MonoBehaviour:
   m_ChildScaleWidth: 0
   m_ChildScaleHeight: 0
   m_ReverseArrangement: 0
+--- !u!114 &136001301 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2143617494483091924, guid: 9e881007e29bd804781a985021d36914, type: 3}
+  m_PrefabInstance: {fileID: 7665562071933963072}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 67db9e8f0e2ae9c40bc1e2b64352a6b4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Slider
 --- !u!224 &140247071 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 7691697715604028421, guid: f56f0b3dff2b24241b1a2edc9c1c6366, type: 3}
@@ -378,6 +389,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f56f0b3dff2b24241b1a2edc9c1c6366, type: 3}
+--- !u!114 &211227555 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 685448070874261006, guid: 9e881007e29bd804781a985021d36914, type: 3}
+  m_PrefabInstance: {fileID: 7665562071933963072}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 67db9e8f0e2ae9c40bc1e2b64352a6b4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Slider
 --- !u!224 &214810881 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 7691697715604028421, guid: f56f0b3dff2b24241b1a2edc9c1c6366, type: 3}
@@ -2692,7 +2714,7 @@ MonoBehaviour:
   m_NotificationBehavior: 0
   m_MaxPlayerCount: -1
   m_AllowJoining: 0
-  m_JoinBehavior: 2
+  m_JoinBehavior: 0
   m_PlayerJoinedEvent:
     m_PersistentCalls:
       m_Calls: []
@@ -4390,6 +4412,26 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 56743568}
     m_Modifications:
+    - target: {fileID: 1462921455788592947, guid: 9e881007e29bd804781a985021d36914, type: 3}
+      propertyPath: m_Color.b
+      value: 0.4198113
+      objectReference: {fileID: 0}
+    - target: {fileID: 1462921455788592947, guid: 9e881007e29bd804781a985021d36914, type: 3}
+      propertyPath: m_Color.g
+      value: 0.6130442
+      objectReference: {fileID: 0}
+    - target: {fileID: 1462921455788592947, guid: 9e881007e29bd804781a985021d36914, type: 3}
+      propertyPath: m_Color.r
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1920375485511537274, guid: 9e881007e29bd804781a985021d36914, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -870
+      objectReference: {fileID: 0}
+    - target: {fileID: 1920375485511537274, guid: 9e881007e29bd804781a985021d36914, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 50
+      objectReference: {fileID: 0}
     - target: {fileID: 2469017244239309376, guid: 9e881007e29bd804781a985021d36914, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0
@@ -4399,8 +4441,76 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2836324309060276061, guid: 9e881007e29bd804781a985021d36914, type: 3}
+      propertyPath: _damage
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 2836324309060276061, guid: 9e881007e29bd804781a985021d36914, type: 3}
       propertyPath: _healthBuff
       value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 2836324309060276061, guid: 9e881007e29bd804781a985021d36914, type: 3}
+      propertyPath: _maxPosture
+      value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: 2836324309060276061, guid: 9e881007e29bd804781a985021d36914, type: 3}
+      propertyPath: _postureBar
+      value: 
+      objectReference: {fileID: 211227555}
+    - target: {fileID: 2836324309060276061, guid: 9e881007e29bd804781a985021d36914, type: 3}
+      propertyPath: _targetBuff
+      value: 25
+      objectReference: {fileID: 0}
+    - target: {fileID: 2836324309060276061, guid: 9e881007e29bd804781a985021d36914, type: 3}
+      propertyPath: _lightDamage
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2836324309060276061, guid: 9e881007e29bd804781a985021d36914, type: 3}
+      propertyPath: _postureBuff
+      value: 15
+      objectReference: {fileID: 0}
+    - target: {fileID: 2836324309060276061, guid: 9e881007e29bd804781a985021d36914, type: 3}
+      propertyPath: _easePostureBar
+      value: 
+      objectReference: {fileID: 136001301}
+    - target: {fileID: 2836324309060276061, guid: 9e881007e29bd804781a985021d36914, type: 3}
+      propertyPath: _postureBuffSpeed
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2836324309060276061, guid: 9e881007e29bd804781a985021d36914, type: 3}
+      propertyPath: _deathWaitDuration
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2836324309060276061, guid: 9e881007e29bd804781a985021d36914, type: 3}
+      propertyPath: _postureBuffByTime
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3577664144493249345, guid: 9e881007e29bd804781a985021d36914, type: 3}
+      propertyPath: m_Color.b
+      value: 0.4811321
+      objectReference: {fileID: 0}
+    - target: {fileID: 3577664144493249345, guid: 9e881007e29bd804781a985021d36914, type: 3}
+      propertyPath: m_Color.g
+      value: 0.4811321
+      objectReference: {fileID: 0}
+    - target: {fileID: 3577664144493249345, guid: 9e881007e29bd804781a985021d36914, type: 3}
+      propertyPath: m_Color.r
+      value: 0.4811321
+      objectReference: {fileID: 0}
+    - target: {fileID: 4408373308307533938, guid: 9e881007e29bd804781a985021d36914, type: 3}
+      propertyPath: m_Color.a
+      value: 0.6313726
+      objectReference: {fileID: 0}
+    - target: {fileID: 4408373308307533938, guid: 9e881007e29bd804781a985021d36914, type: 3}
+      propertyPath: m_Color.b
+      value: 0.16037738
+      objectReference: {fileID: 0}
+    - target: {fileID: 4408373308307533938, guid: 9e881007e29bd804781a985021d36914, type: 3}
+      propertyPath: m_Color.g
+      value: 0.16037738
+      objectReference: {fileID: 0}
+    - target: {fileID: 4408373308307533938, guid: 9e881007e29bd804781a985021d36914, type: 3}
+      propertyPath: m_Color.r
+      value: 0.16037738
       objectReference: {fileID: 0}
     - target: {fileID: 5325628103689551406, guid: 9e881007e29bd804781a985021d36914, type: 3}
       propertyPath: m_AnchorMax.x
@@ -4493,6 +4603,14 @@ PrefabInstance:
     - target: {fileID: 6703510165895649271, guid: 9e881007e29bd804781a985021d36914, type: 3}
       propertyPath: m_Name
       value: HealthBarP1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7758483726706105222, guid: 9e881007e29bd804781a985021d36914, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -870
+      objectReference: {fileID: 0}
+    - target: {fileID: 7758483726706105222, guid: 9e881007e29bd804781a985021d36914, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 50
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

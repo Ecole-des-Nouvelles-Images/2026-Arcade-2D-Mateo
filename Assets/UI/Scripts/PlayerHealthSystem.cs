@@ -1,19 +1,27 @@
+using System.Collections;
 using UnityEngine;
+using DG.Tweening;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class PlayerHealthSystem : MonoBehaviour
 {
-    [SerializeField] private Slider _healthBar;
-    [SerializeField] private Slider _easeHealthBar;
+    [Header("Health Bar")]
+    [SerializeField] private Slider _postureBar;
+    [SerializeField] private Slider _easePostureBar;
+    [SerializeField] private float _maxPosture;
+    [SerializeField] private float _currentPosture;
+    [SerializeField] private float _lerpSpeed;
     
-    [SerializeField] private float _maxHealth;
-    [SerializeField] private float _currentHealth;
+    [Header("Damage System")]
     [SerializeField] private float _damage;
     [SerializeField] private float _lightDamage;
-    [SerializeField] private float _lerpSpeed;
-    [SerializeField] private float _healthBuff;
-
+    
+    [Header("Posture System")]
+    [SerializeField] private float _postureBuff;
+    [SerializeField] private float _postureBuffSpeed;
+   
+    
     private bool _isDead;
     
     [SerializeField] private float _deathWaitDuration;
@@ -24,7 +32,7 @@ public class PlayerHealthSystem : MonoBehaviour
 
     private void Start()
     {
-        _currentHealth = _maxHealth;
+        _currentPosture = _maxPosture;
     }
 
     private void Update()
@@ -35,20 +43,20 @@ public class PlayerHealthSystem : MonoBehaviour
             if (_deathWaitDurationTimer >= _deathWaitDuration)
             {
                 _isDead = false;
-                RegainPosture();
+                StartCoroutine(RegainPosture());
             }
             return;
         }
         
-        if (!_isDead && _currentHealth <= 0)
+        if (!_isDead && _currentPosture <= 0)
         {
             _isDead = true;
             _deathWaitDurationTimer = 0f;
         }
         
-        if (_healthBar.value != _currentHealth)
+        if (_postureBar.value != _currentPosture)
         {
-            _healthBar.value = _currentHealth;
+            _postureBar.value = _currentPosture;
         }
 
         if (Input.GetKeyDown(KeyCode.Space))
@@ -60,9 +68,13 @@ public class PlayerHealthSystem : MonoBehaviour
             TakeDamage(_lightDamage);
         }
 
-        if (_healthBar.value != _easeHealthBar.value)
+        if (_postureBar.value != _easePostureBar.value)
         {
-            _easeHealthBar.value = Mathf.Lerp(_easeHealthBar.value, _currentHealth, _lerpSpeed);
+            _easePostureBar.value = Mathf.Lerp(_easePostureBar.value, _currentPosture, _lerpSpeed);
+            if (_postureBar.value <= 0)
+            {
+                _easePostureBar.value = 0;
+            }
         }
         
     }
@@ -70,12 +82,28 @@ public class PlayerHealthSystem : MonoBehaviour
 
     private void TakeDamage(float damage)
     {
-        _currentHealth -= damage;
+        _currentPosture -= damage;
     }
     
-    private void RegainPosture()
+    private IEnumerator RegainPosture()
     {
-        _currentHealth = _healthBuff;
+
+        float _startHealth = _currentPosture;
+        float _targetHealth = Mathf.Min(_startHealth + _postureBuff, _maxPosture);
+        float _elapsedTime = 0f;
+
+        while (_elapsedTime < _postureBuffSpeed)
+        {
+            _elapsedTime += Time.deltaTime;
+            
+            _currentPosture = Mathf.Lerp(_startHealth, _targetHealth, _elapsedTime/_postureBuffSpeed);
+            
+            _postureBar.value = _currentPosture;
+            yield return null;
+        }
+
+        _currentPosture = _targetHealth;
+        _postureBar.value = _currentPosture;
         //SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
     

@@ -24,8 +24,12 @@ public class MainMenuManager : MonoBehaviour
 
     [SerializeField] private GameObject _healthSystem;
     
+    PlugAndPlayController _plugAndPlayController;
+    
+    
     public void Start()
     {
+        _plugAndPlayController = GetComponent<PlugAndPlayController>();
         _mainMenuPanel.SetActive(true);
         _optionPanel.SetActive(false);
         _creditsPanel.SetActive(false);
@@ -35,7 +39,21 @@ public class MainMenuManager : MonoBehaviour
         _environnement3.SetActive(false);
         _healthSystem.SetActive(false);
     }
-    
+
+    private void Update()
+    {
+        if (_plugAndPlayController._inputCount == 2)
+        {
+            StartGame();
+        }
+        else if (_plugAndPlayController._inputCount < 2)
+        {
+            Debug.Log("Need 2 Rivals for launch");
+            return;
+        }
+         
+        
+    }
 
     public void OnNavigate(InputValue value) {
        Vector2 input =  value.Get<Vector2>() ;

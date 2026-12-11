@@ -3,43 +3,57 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class PlugAndPlayController : MonoBehaviour
-{
+{ 
+  
+  public float _inputCount;
+  
+  private bool _gamepadDetected = false;
+  private bool _keyboardDetected = false;  
+  
+  
+  private void OnEnable()
+  {
+    InputSystem.onDeviceChange += OnDeviceChange;
     
+  }
+
+  private void OnDisable()
+  {
+    InputSystem.onDeviceChange -= OnDeviceChange;
+   
+  }
+  private void Update()
+  {
+    if (Keyboard.current != null && Keyboard.current.anyKey.wasPressedThisFrame && !_keyboardDetected)
+    {
+      _keyboardDetected = true;
+      Debug.Log("Keyboard Connected");
+      _inputCount++;
+    }
     
-    private void OnEnable()
+    if(Gamepad.current != null && Gamepad.current.wasUpdatedThisFrame && !_gamepadDetected)
     {
-        InputSystem.onDeviceChange += OnDeviceChange;
+      _gamepadDetected = true;
+      Debug.Log("Gamepad Connected");
+      _inputCount++;
+    }
+  }
+
+  private void OnDeviceChange(InputDevice device, InputDeviceChange change)
+  {
+    if (device is Gamepad && change == InputDeviceChange.Disconnected)
+    {
+      _gamepadDetected = false;
+      Debug.Log("Gamepad Disconnected");
+      _inputCount--;
     }
 
-    private void OnDisable()
+    if (device is Keyboard && change == InputDeviceChange.Disconnected)
     {
-        InputSystem.onDeviceChange -= OnDeviceChange;
+      _keyboardDetected = false;
+      Debug.Log("Keyboard Disconnected");
+      _inputCount--;
     }
-
-    private void OnDeviceChange(InputDevice device, InputDeviceChange change)
-    {
-        if (change == InputDeviceChange.Added)
-        {
-            if (device is Gamepad)
-            {
-                Debug.Log("Gamepad detected");
-            }
-            else if (device is Keyboard)
-            {
-                Debug.Log("Keyboard detected");
-            }
-        }
-
-        if (change == InputDeviceChange.Removed)
-        {
-            if (device is Gamepad)
-            {
-                Debug.Log("Gamepad Removed");
-            }
-            else if (device is Keyboard)
-            {
-                Debug.Log("Keyboard Removed"); 
-            }
-        }
-    }
+  }
+  
 }
