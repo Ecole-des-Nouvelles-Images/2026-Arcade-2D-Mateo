@@ -4,13 +4,27 @@ using UnityEngine.InputSystem;
 
 public class PlugAndPlayController : MonoBehaviour
 { 
+  [Header("P1")]
+  [SerializeField] private GameObject _gamepadLogoP1;
+  [SerializeField] private GameObject _keyboardLogoP1;
+  
+  [Header("P2")]
+  [SerializeField] private GameObject _gamepadLogoP2;
+  [SerializeField] private GameObject _keyboardLogoP2;
   
   public float _inputCount;
   
-  private bool _gamepadDetected = false;
-  private bool _keyboardDetected = false;  
-  
-  
+  public bool _gamepadDetected = false;
+  public bool _keyboardDetected = false;
+
+  private void Start()
+  {
+    _gamepadLogoP1.SetActive(false);
+    _keyboardLogoP1.SetActive(false);
+    _gamepadLogoP2.SetActive(false);
+    _keyboardLogoP2.SetActive(false);
+  }
+
   private void OnEnable()
   {
     InputSystem.onDeviceChange += OnDeviceChange;
@@ -27,6 +41,10 @@ public class PlugAndPlayController : MonoBehaviour
     if (Keyboard.current != null && Keyboard.current.anyKey.wasPressedThisFrame && !_keyboardDetected)
     {
       _keyboardDetected = true;
+      _keyboardLogoP1.SetActive(true);
+      _gamepadLogoP2.SetActive(false);
+      _keyboardLogoP2.SetActive(true);
+      _gamepadLogoP2.SetActive(false);
       Debug.Log("Keyboard Connected");
       _inputCount++;
     }
@@ -34,6 +52,10 @@ public class PlugAndPlayController : MonoBehaviour
     if(Gamepad.current != null && Gamepad.current.wasUpdatedThisFrame && !_gamepadDetected)
     {
       _gamepadDetected = true;
+      _gamepadLogoP1.SetActive(true);
+      _keyboardLogoP1.SetActive(false);
+      _gamepadLogoP2.SetActive(true);
+      _keyboardLogoP2.SetActive(false);
       Debug.Log("Gamepad Connected");
       _inputCount++;
     }
@@ -44,6 +66,8 @@ public class PlugAndPlayController : MonoBehaviour
     if (device is Gamepad && change == InputDeviceChange.Disconnected)
     {
       _gamepadDetected = false;
+      _gamepadLogoP1.SetActive(false);
+      _gamepadLogoP2.SetActive(false);
       Debug.Log("Gamepad Disconnected");
       _inputCount--;
     }
@@ -51,6 +75,8 @@ public class PlugAndPlayController : MonoBehaviour
     if (device is Keyboard && change == InputDeviceChange.Disconnected)
     {
       _keyboardDetected = false;
+      _keyboardLogoP1.SetActive(false);
+      _keyboardLogoP2.SetActive(false);
       Debug.Log("Keyboard Disconnected");
       _inputCount--;
     }

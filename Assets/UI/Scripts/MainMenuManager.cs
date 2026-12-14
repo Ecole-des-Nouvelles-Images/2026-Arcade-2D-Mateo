@@ -11,7 +11,8 @@ public class MainMenuManager : MonoBehaviour
     [SerializeField] private GameObject _mainMenuPanel;
     [SerializeField] private GameObject _optionPanel;
     [SerializeField] private GameObject _creditsPanel;
-    [SerializeField] private GameObject _menuArrows;
+    [SerializeField] private GameObject _arrowsMenu;
+    
     [SerializeField] private GameObject _optionFirstButton;
     [SerializeField] private GameObject _creditsFirstButton;
     [SerializeField] private GameObject _firstButton;
@@ -25,6 +26,7 @@ public class MainMenuManager : MonoBehaviour
     [SerializeField] private GameObject _healthSystem;
     
     PlugAndPlayController _plugAndPlayController;
+     private bool startButtonPressed = false;
     
     
     public void Start()
@@ -33,7 +35,7 @@ public class MainMenuManager : MonoBehaviour
         _mainMenuPanel.SetActive(true);
         _optionPanel.SetActive(false);
         _creditsPanel.SetActive(false);
-        _menuArrows.SetActive(true);
+        _arrowsMenu.SetActive(true);
         _environnement1.SetActive(true);
         _environnement2.SetActive(false);
         _environnement3.SetActive(false);
@@ -42,16 +44,15 @@ public class MainMenuManager : MonoBehaviour
 
     private void Update()
     {
-        if (_plugAndPlayController._inputCount == 2)
+        if (_plugAndPlayController._inputCount == 2 && startButtonPressed)
         {
             StartGame();
         }
-        else if (_plugAndPlayController._inputCount < 2)
+        else if (_plugAndPlayController._inputCount < 2 &&  startButtonPressed)
         {
-            Debug.Log("Need 2 Rivals for launch");
-            return;
+            Debug.Log("Need 2 Rivals for launch"); 
+            startButtonPressed = false;
         }
-         
         
     }
 
@@ -80,14 +81,13 @@ public class MainMenuManager : MonoBehaviour
         _environnement2.SetActive(_currentEnvironnement == 1);
         _environnement3.SetActive(_currentEnvironnement == 2);
         
-        Debug.Log(_currentEnvironnement);
     }
     public void StartGame()
     {
         _mainMenuPanel.SetActive(false);
         _optionPanel.SetActive(false);
         _creditsPanel.SetActive(false);
-        _menuArrows.SetActive(false);
+        _arrowsMenu.SetActive(false);
         _environnement1.SetActive(true);
         _environnement2.SetActive(false);
         _environnement3.SetActive(false);
@@ -130,7 +130,10 @@ public class MainMenuManager : MonoBehaviour
         Application.Quit();
     }
 
-  
+    public void StartButtonPressed()
+    {
+        startButtonPressed = true;
+    }
 }
 
 
