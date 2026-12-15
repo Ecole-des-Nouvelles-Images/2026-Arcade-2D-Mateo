@@ -1,4 +1,5 @@
 using System;
+using Unity.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -16,6 +17,10 @@ public class PlugAndPlayController : MonoBehaviour
   
   public bool _gamepadDetected = false;
   public bool _keyboardDetected = false;
+  
+  private InputDevice _inputDeviceP1;
+  private InputDevice _inputDeviceP2;
+  
 
   private void Start()
   {
@@ -28,7 +33,7 @@ public class PlugAndPlayController : MonoBehaviour
   private void OnEnable()
   {
     InputSystem.onDeviceChange += OnDeviceChange;
-    
+    //RefreshingAssignement();
   }
 
   private void OnDisable()
@@ -63,6 +68,13 @@ public class PlugAndPlayController : MonoBehaviour
 
   private void OnDeviceChange(InputDevice device, InputDeviceChange change)
   {
+     /*if(change == InputDeviceChange.Added || 
+        change == InputDeviceChange.Removed || 
+        change == InputDeviceChange.Disconnected ||
+        change == InputDeviceChange.Reconnected)
+     {
+       RefreshingAssignement();
+     }*/
     if (device is Gamepad && change == InputDeviceChange.Disconnected)
     {
       _gamepadDetected = false;
@@ -71,7 +83,7 @@ public class PlugAndPlayController : MonoBehaviour
       Debug.Log("Gamepad Disconnected");
       _inputCount--;
     }
-
+    
     if (device is Keyboard && change == InputDeviceChange.Disconnected)
     {
       _keyboardDetected = false;
@@ -81,5 +93,7 @@ public class PlugAndPlayController : MonoBehaviour
       _inputCount--;
     }
   }
+
+  
   
 }
