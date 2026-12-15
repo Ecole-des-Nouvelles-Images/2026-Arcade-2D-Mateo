@@ -104,12 +104,16 @@ public class QTEManager : MonoBehaviour
         {
             if (qte.data.keybindIndex == keybindIndex)
             {
-                if (player1 && qte.isPlayer1) _player1Score += qte.Evaluate();
-                else if (!player1 && !qte.isPlayer1) _player2Score += qte.Evaluate();
+                int score = qte.Evaluate();
+                if (score == -1) continue;
+                
+                if (player1 && qte.isPlayer1) _player1Score += score;
+                else if (!player1 && !qte.isPlayer1) _player2Score += score;
                 else continue;
                 break;
             }
         }
+        
     }
 
     private void SpawnQTE()
