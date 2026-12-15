@@ -1231,6 +1231,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 4707389434889438302}
     m_Modifications:
     - target: {fileID: 493977747857113846, guid: 14d172080c77d7f458b13e0a54e60db4, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 3913967413655252311}
+    - target: {fileID: 493977747857113846, guid: 14d172080c77d7f458b13e0a54e60db4, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
       value: Exit
       objectReference: {fileID: 0}
@@ -1469,6 +1473,10 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 493977747857113846, guid: 14d172080c77d7f458b13e0a54e60db4, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 3913967413655252311}
     - target: {fileID: 493977747857113846, guid: 14d172080c77d7f458b13e0a54e60db4, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
       value: 2
@@ -2009,6 +2017,18 @@ PrefabInstance:
       propertyPath: m_SizeDelta.x
       value: 30
       objectReference: {fileID: 0}
+    - target: {fileID: 6412140418361901608, guid: d80054ea5b5a022419545f8aeaff3c6f, type: 3}
+      propertyPath: m_OnValueChanged.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6412140418361901608, guid: d80054ea5b5a022419545f8aeaff3c6f, type: 3}
+      propertyPath: m_OnValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6412140418361901608, guid: d80054ea5b5a022419545f8aeaff3c6f, type: 3}
+      propertyPath: m_OnValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 8589845135255934152, guid: d80054ea5b5a022419545f8aeaff3c6f, type: 3}
       propertyPath: m_AnchorMax.y
       value: 1
@@ -2034,6 +2054,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 4707389434889438302}
     m_Modifications:
+    - target: {fileID: 493977747857113846, guid: 14d172080c77d7f458b13e0a54e60db4, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 3913967413655252311}
     - target: {fileID: 493977747857113846, guid: 14d172080c77d7f458b13e0a54e60db4, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
       value: OpenOption
@@ -3006,6 +3030,10 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 493977747857113846, guid: 14d172080c77d7f458b13e0a54e60db4, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 3913967413655252311}
+    - target: {fileID: 493977747857113846, guid: 14d172080c77d7f458b13e0a54e60db4, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
       value: 2
       objectReference: {fileID: 0}
@@ -3222,6 +3250,18 @@ PrefabInstance:
     - target: {fileID: 4318000155392639984, guid: d80054ea5b5a022419545f8aeaff3c6f, type: 3}
       propertyPath: m_SizeDelta.x
       value: 30
+      objectReference: {fileID: 0}
+    - target: {fileID: 6412140418361901608, guid: d80054ea5b5a022419545f8aeaff3c6f, type: 3}
+      propertyPath: m_OnValueChanged.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6412140418361901608, guid: d80054ea5b5a022419545f8aeaff3c6f, type: 3}
+      propertyPath: m_OnValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6412140418361901608, guid: d80054ea5b5a022419545f8aeaff3c6f, type: 3}
+      propertyPath: m_OnValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 8589845135255934152, guid: d80054ea5b5a022419545f8aeaff3c6f, type: 3}
       propertyPath: m_AnchorMax.y
@@ -3724,6 +3764,18 @@ PrefabInstance:
       propertyPath: m_SizeDelta.x
       value: 30
       objectReference: {fileID: 0}
+    - target: {fileID: 6412140418361901608, guid: d80054ea5b5a022419545f8aeaff3c6f, type: 3}
+      propertyPath: m_OnValueChanged.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6412140418361901608, guid: d80054ea5b5a022419545f8aeaff3c6f, type: 3}
+      propertyPath: m_OnValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6412140418361901608, guid: d80054ea5b5a022419545f8aeaff3c6f, type: 3}
+      propertyPath: m_OnValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 8589845135255934152, guid: d80054ea5b5a022419545f8aeaff3c6f, type: 3}
       propertyPath: m_AnchorMax.y
       value: 1
@@ -3855,6 +3907,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 2757869488953656108}
     m_Modifications:
+    - target: {fileID: 493977747857113846, guid: 14d172080c77d7f458b13e0a54e60db4, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 3913967413655252311}
     - target: {fileID: 493977747857113846, guid: 14d172080c77d7f458b13e0a54e60db4, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
       value: GoBackToMainMenu
@@ -4095,6 +4151,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 4707389434889438302}
     m_Modifications:
+    - target: {fileID: 493977747857113846, guid: 14d172080c77d7f458b13e0a54e60db4, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 3913967413655252311}
     - target: {fileID: 493977747857113846, guid: 14d172080c77d7f458b13e0a54e60db4, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
       value: OpenCredits

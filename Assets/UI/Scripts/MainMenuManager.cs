@@ -92,12 +92,15 @@ public class MainMenuManager : MonoBehaviour
         _environnement2.SetActive(false);
         _environnement3.SetActive(false);
         _healthSystem.SetActive(true);
-        
+
+        ActionsBus.OnGameBegin();
     }
     
     public void OpenCredits()
     {
         _lastButtonUsed = EventSystem.current.currentSelectedGameObject;
+        
+        Debug.Log("opening credits menu");
         
         _creditsPanel.SetActive(true);
         _mainMenuPanel.SetActive(false);

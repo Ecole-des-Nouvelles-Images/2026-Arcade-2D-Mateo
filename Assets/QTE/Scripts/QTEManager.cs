@@ -36,11 +36,18 @@ public class QTEManager : MonoBehaviour
     void OnEnable()
     {
         OnKeybindPressed += CheckQTEInteraction;
+        ActionsBus.OnGameBegin += LaunchGame;
     }
 
     void OnDisable()
     {
         OnKeybindPressed -= CheckQTEInteraction;
+        ActionsBus.OnGameBegin -= LaunchGame;
+    }
+
+    private void LaunchGame()
+    {
+        _playersAnimator.SetTrigger("StartGame");
     }
 
     private void Update()
