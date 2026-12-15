@@ -15,11 +15,11 @@ public class PlugAndPlayController : MonoBehaviour
   
   public float _inputCount;
   
-  public bool _gamepadDetected = false;
-  public bool _keyboardDetected = false;
+  // public bool _gamepadDetected = false;
+  // public bool _keyboardDetected = false;
   
-  private InputDevice _inputDeviceP1;
-  private InputDevice _inputDeviceP2;
+  // private InputDevice _inputDeviceP1;
+  // private InputDevice _inputDeviceP2;
   
 
   private void Start()
@@ -28,6 +28,11 @@ public class PlugAndPlayController : MonoBehaviour
     _keyboardLogoP1.SetActive(false);
     _gamepadLogoP2.SetActive(false);
     _keyboardLogoP2.SetActive(false);
+    
+    foreach (InputDevice device in GetComponent<PlayerInput>().devices)
+    {
+      Debug.Log(device.description.deviceClass);
+    }
   }
 
   private void OnEnable()
@@ -39,35 +44,44 @@ public class PlugAndPlayController : MonoBehaviour
   private void OnDisable()
   {
     InputSystem.onDeviceChange -= OnDeviceChange;
-   
   }
+
+  // public void AddPlayer(PlayerInput input)
+  // {
+  //   Debug.Log("added player " + input.gameObject.name);
+  // }
+  
   private void Update()
   {
-    if (Keyboard.current != null && Keyboard.current.anyKey.wasPressedThisFrame && !_keyboardDetected)
-    {
-      _keyboardDetected = true;
-      _keyboardLogoP1.SetActive(true);
-      _gamepadLogoP2.SetActive(false);
-      _keyboardLogoP2.SetActive(true);
-      _gamepadLogoP2.SetActive(false);
-      Debug.Log("Keyboard Connected");
-      _inputCount++;
-    }
-    
-    if(Gamepad.current != null && Gamepad.current.wasUpdatedThisFrame && !_gamepadDetected)
-    {
-      _gamepadDetected = true;
-      _gamepadLogoP1.SetActive(true);
-      _keyboardLogoP1.SetActive(false);
-      _gamepadLogoP2.SetActive(true);
-      _keyboardLogoP2.SetActive(false);
-      Debug.Log("Gamepad Connected");
-      _inputCount++;
-    }
+    // if (Keyboard.current != null && Keyboard.current.anyKey.wasPressedThisFrame && !_keyboardDetected)
+    // {
+    //
+    // }
+    //
+    // if(Gamepad.current != null && Gamepad.current.wasUpdatedThisFrame && !_gamepadDetected)
+    // {
+    //
+    // }
   }
 
   private void OnDeviceChange(InputDevice device, InputDeviceChange change)
   {
+    switch (change)
+    {
+      case InputDeviceChange.Added:
+        Debug.Log("Device added: " + device);
+        break;
+      case InputDeviceChange.Removed:
+        Debug.Log("Device removed: " + device);
+        break;
+      case InputDeviceChange.ConfigurationChanged:
+        Debug.Log("Device configuration changed: " + device);
+        break;
+    }
+
+    return;
+    
+    Debug.Log($"change: {device}, {change}");
      /*if(change == InputDeviceChange.Added || 
         change == InputDeviceChange.Removed || 
         change == InputDeviceChange.Disconnected ||
@@ -75,9 +89,32 @@ public class PlugAndPlayController : MonoBehaviour
      {
        RefreshingAssignement();
      }*/
+     
+     if (device is Gamepad && change == InputDeviceChange.Added)
+     {
+       //_gamepadDetected = true;
+       _gamepadLogoP1.SetActive(true);
+       _keyboardLogoP1.SetActive(false);
+       _gamepadLogoP2.SetActive(true);
+       _keyboardLogoP2.SetActive(false);
+       Debug.Log("Gamepad Connected");
+       _inputCount++;
+     }     
+     
+     if (device is Keyboard && change == InputDeviceChange.Added)
+     {
+       //_keyboardDetected = true;
+       _keyboardLogoP1.SetActive(true);
+       _gamepadLogoP2.SetActive(false);
+       _keyboardLogoP2.SetActive(true);
+       _gamepadLogoP2.SetActive(false);
+       Debug.Log("Keyboard Connected");
+       _inputCount++;
+     }
+     
     if (device is Gamepad && change == InputDeviceChange.Disconnected)
     {
-      _gamepadDetected = false;
+      //_gamepadDetected = false;
       _gamepadLogoP1.SetActive(false);
       _gamepadLogoP2.SetActive(false);
       Debug.Log("Gamepad Disconnected");
@@ -86,7 +123,7 @@ public class PlugAndPlayController : MonoBehaviour
     
     if (device is Keyboard && change == InputDeviceChange.Disconnected)
     {
-      _keyboardDetected = false;
+      //_keyboardDetected = false;
       _keyboardLogoP1.SetActive(false);
       _keyboardLogoP2.SetActive(false);
       Debug.Log("Keyboard Disconnected");

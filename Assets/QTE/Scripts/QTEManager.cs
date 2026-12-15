@@ -31,6 +31,7 @@ public class QTEManager : MonoBehaviour
 
     private bool _spawnQTESeries;
     private bool _qtePhaseStarted;
+    private bool _gameStarted;
     private float _timeSinceStart;
 
     void OnEnable()
@@ -47,11 +48,14 @@ public class QTEManager : MonoBehaviour
 
     private void LaunchGame()
     {
+        _gameStarted = true;
         _playersAnimator.SetTrigger("StartGame");
     }
 
     private void Update()
     {
+        if (!_gameStarted) return;
+        
         // Calculate normalized difficulty
         _timeSinceStart = Mathf.Clamp(_timeSinceStart + Time.deltaTime, 0, _difficultyOverTime.keys[^1].time);
 
@@ -108,6 +112,8 @@ public class QTEManager : MonoBehaviour
 
     private void CheckQTEInteraction(int keybindIndex, bool player1)
     {
+        if (!_gameStarted || !_qtePhaseStarted) return;
+        
         foreach (QTE qte in spawnedQTE)
         {
             if (qte.data.keybindIndex == keybindIndex)
