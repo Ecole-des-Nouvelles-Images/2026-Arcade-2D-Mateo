@@ -4,6 +4,6 @@ using UnityEngine;
 public class QTEData : ScriptableObject
 {
     public int keybindIndex;
-    public Sprite sprite;
-    public AnimatorOverrideController animOverride;
+    public AnimatorOverrideController keyboardAnimOverride;
+    public AnimatorOverrideController controllerAnimOverride;
 }
