@@ -81,6 +81,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::QTE
   data: {fileID: 0}
   _timingPoints: 010000000200000003000000050000000a000000i
+  _perfTexts:
+  - {fileID: 8645538460234238084, guid: f5748657d94060f46b4f26cfa189b47c, type: 3}
+  - {fileID: 8645538460234238084, guid: b24e27d3f2e14b84d90e364fb913ddfe, type: 3}
+  - {fileID: 8645538460234238084, guid: 4894059b9b7d71b4cbc4a685f54d29b9, type: 3}
+  - {fileID: 8645538460234238084, guid: 110675c5c13a17c43892794a81557429, type: 3}
+  - {fileID: 8645538460234238084, guid: 8080b0ecff9ba484b98587b46c724d67, type: 3}
+  _perfParent: {fileID: 0}
+  perfTextSpawnPoints: []
 --- !u!212 &3633326676900857797
 SpriteRenderer:
   serializedVersion: 3

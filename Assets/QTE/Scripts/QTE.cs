@@ -2,17 +2,21 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using DG.Tweening;
+using TMPro;
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 using Random = UnityEngine.Random;
 
 public class QTE : MonoBehaviour
 {
     public QTEData data;
+    public bool isPlayer1;
     [SerializeField] private int[] _timingPoints = new int[5];
     
     [Header("Perf texts")]
     [SerializeField] private GameObject[] _perfTexts = new GameObject[5];
     [SerializeField] private Transform _perfParent;
+    [HideInInspector] public List<Transform> perfTextSpawnPoints; 
 
     private enum FrameTimings
     {
@@ -63,13 +67,32 @@ public class QTE : MonoBehaviour
             FrameTimings timing = timings[i];
             _frameCount -= (int)timing;
             if (_frameCount > 0) continue;
-            
+
+            PerfTextTween(_perfTexts[i]);
             
             return _timingPoints[i];
         }
         
         Debug.LogError("Error evaluating QTE, somehow frame count was higher than sum of timings??? current frame count is " + _frameCount);
         return -1;
+    }
+
+    void PerfTextTween(GameObject prefab)
+    {
+        GameObject perfTxt = Instantiate(prefab, perfTextSpawnPoints[0].position, Quaternion.identity, perfTextSpawnPoints[0]);
+        RectTransform rt = perfTxt.GetComponent<RectTransform>();
+        TextMeshProUGUI text = rt.GetComponent<TextMeshProUGUI>();
+
+        // Move and rotate
+        rt.localEulerAngles = new Vector3(0, 0, Random.Range(-1f, 1f) * 15);
+        rt.DOAnchorPosY(rt.anchoredPosition.y + 130, .65f).SetEase(Ease.Linear);
+        
+        // Fade sequence
+        Sequence s = DOTween.Sequence();
+        text.color = new Color(text.color.r, text.color.b, text.color.b, 0);
+        s.Append(text.DOFade(1, .15f));
+        s.AppendInterval(.3f);
+        s.Append(text.DOFade(0, .2f));
     }
 
     void Miss()

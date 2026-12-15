@@ -15,10 +15,13 @@ public class QTEManager : MonoBehaviour
     [SerializeField] private GameObject _qtePrefab;
     [SerializeField] private List<QTEData> _qteDatas;
     [SerializeField] private List<Transform> _qteSpawnAreas;
+    [SerializeField] private List<Transform> _qteTextSpawnAreas;
 
     public static List<QTE> spawnedQTE = new();
+    public static Action<int, bool> OnKeybindPressed;
 
-    public static Action<int> OnKeybindPressed;
+    private int _player1Score;
+    private int _player2Score;
     
     private float _normalizedDifficulty;
     private float _currentSpawnInterval;
@@ -85,6 +88,9 @@ public class QTEManager : MonoBehaviour
         _spawnQTESeries = true;
         _qtePhaseStarted = true;
         _currentChainTimer = 0;
+
+        _player1Score = 0;
+        _player2Score = 0;
     }
 
     private void StopQTESeries()
@@ -92,13 +98,15 @@ public class QTEManager : MonoBehaviour
         _spawnQTESeries = false;
     }
 
-    private void CheckQTEInteraction(int keybindIndex)
+    private void CheckQTEInteraction(int keybindIndex, bool player1)
     {
         foreach (QTE qte in spawnedQTE)
         {
             if (qte.data.keybindIndex == keybindIndex)
             {
-                qte.Evaluate();
+                if (player1 && qte.isPlayer1) _player1Score += qte.Evaluate();
+                else if (!player1 && !qte.isPlayer1) _player2Score += qte.Evaluate();
+                else continue;
                 break;
             }
         }
@@ -117,11 +125,15 @@ public class QTEManager : MonoBehaviour
         int rnd = Random.Range(0, _qteDatas.Count);
         QTEData data = _qteDatas[rnd];
         qte.data = data;
+        qte.perfTextSpawnPoints = _qteTextSpawnAreas;
         
         // Change data accordingly
         qte.SpriteRenderer.sprite = data.sprite;
         qte.SpriteRenderer.sortingOrder = _qteToSpawn;
         qte.Animator.runtimeAnimatorController = data.animOverride;
+        
+        // TODO: make QTE only executable to one player
+        qte.isPlayer1 = true;
         
         spawnedQTE.Add(qte);
     }

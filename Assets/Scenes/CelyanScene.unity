@@ -1946,6 +1946,8 @@ MonoBehaviour:
   - {fileID: 1007036657}
   - {fileID: 624805435}
   - {fileID: 459470895}
+  _qteTextSpawnAreas:
+  - {fileID: 655006779}
 --- !u!1001 &5482146709949284559
 PrefabInstance:
   m_ObjectHideFlags: 0
