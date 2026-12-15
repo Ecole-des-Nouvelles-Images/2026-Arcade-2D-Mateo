@@ -14,7 +14,8 @@ public class QTEManager : MonoBehaviour
     [SerializeField] private Animator _playersAnimator;
     [SerializeField] private GameObject _qtePrefab;
     [SerializeField] private List<QTEData> _qteDatas;
-    [SerializeField] private List<Transform> _qteSpawnAreas;
+    [SerializeField] private List<Transform> _qtePlayer1SpawnAreas;
+    [SerializeField] private List<Transform> _qtePlayer2SpawnAreas;
     [SerializeField] private List<Transform> _qteTextSpawnAreas;
 
     public static List<QTE> spawnedQTE = new();
@@ -118,23 +119,23 @@ public class QTEManager : MonoBehaviour
 
     private void SpawnQTE()
     {
-        Vector2 spawnPos = _qteSpawnAreas[Random.Range(0, _qteSpawnAreas.Count)].position;
+        // Get random QTE data
+        int rnd = Random.Range(0, _qteDatas.Count);
+        QTEData data = _qteDatas[rnd];
+        
+        Vector2 spawnPos = _qtePlayer1SpawnAreas[Random.Range(0, _qtePlayer1SpawnAreas.Count)].position;
         Vector2 offset = new(Random.Range(-.5f, .5f), Random.Range(-.5f, .5f));
         spawnPos += offset;
         
         GameObject qteGo = Instantiate(_qtePrefab, spawnPos, Quaternion.identity);
         QTE qte = qteGo.transform.GetChild(0).GetComponent<QTE>();
         
-        // Assign random QTE data
-        int rnd = Random.Range(0, _qteDatas.Count);
-        QTEData data = _qteDatas[rnd];
         qte.data = data;
         qte.perfTextSpawnPoints = _qteTextSpawnAreas;
         
         // Change data accordingly
-        qte.SpriteRenderer.sprite = data.sprite;
         qte.SpriteRenderer.sortingOrder = _qteToSpawn;
-        qte.Animator.runtimeAnimatorController = data.animOverride;
+        qte.Animator.runtimeAnimatorController = data.keyboardAnimOverride;
         
         // TODO: make QTE only executable to one player
         qte.isPlayer1 = true;
