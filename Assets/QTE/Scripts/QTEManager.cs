@@ -93,6 +93,9 @@ public class QTEManager : MonoBehaviour
 
     private void StartQTESeries()
     {
+        Debug.Log($"static player data --> p1 connected: {StaticPlayerData.Instance.isP1Connected}, p1 gamepad: {StaticPlayerData.Instance.p1UseGamepad}, " +
+                  $"p2 connected: {StaticPlayerData.Instance.isP2Connected}, p2 gamepad: {StaticPlayerData.Instance.p2UseGamepad}, ");
+        
         _normalizedDifficulty = _difficultyOverTime.Evaluate(_timeSinceStart);
         _currentSpawnInterval = _spawnInterval.Evaluate(_normalizedDifficulty);
         _qteToSpawn = Mathf.RoundToInt(_chainAmount.Evaluate(_normalizedDifficulty));

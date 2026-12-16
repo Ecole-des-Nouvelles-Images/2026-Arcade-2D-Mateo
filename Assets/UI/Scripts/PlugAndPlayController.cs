@@ -15,16 +15,8 @@ public class PlugAndPlayController : MonoBehaviour
   
   public int _inputCount;
 
-  private void Start()
-  {
-    _p1Scheme.enabled = false;
-    _p2Scheme.enabled = false;
-  }
-
   public void AddPlayer(PlayerInput input)
   {
-    Debug.Log("added player, device is " + input.currentControlScheme);
-    
     _inputCount++;
     
     // 2nd player added
