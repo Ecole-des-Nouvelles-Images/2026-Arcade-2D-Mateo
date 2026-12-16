@@ -151,7 +151,7 @@ public class QTEManager : MonoBehaviour
         
         // Change data accordingly
         qte.SpriteRenderer.sortingOrder = _qteToSpawn;
-        qte.Animator.runtimeAnimatorController = data.keyboardAnimOverride;
+        qte.Animator.SetTrigger("QTE" + qte.data.keybindIndex + 1);
         
         // TODO: make QTE only executable to one player
         qte.isPlayer1 = true;

@@ -80,6 +80,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::QTE
   data: {fileID: 0}
+  isPlayer1: 0
   _timingPoints: 010000000200000003000000050000000a000000i
   _perfTexts:
   - {fileID: 8645538460234238084, guid: f5748657d94060f46b4f26cfa189b47c, type: 3}
@@ -138,7 +139,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -1980233510263742348, guid: 36d86a69bc16f644aa294ca7806dab4c, type: 3}
+  m_Sprite: {fileID: 21300000, guid: ca872799055206b4cb8225f46261894d, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
