@@ -25,7 +25,7 @@ public class SoundManager : MonoBehaviour
     public void SetGeneralVolume()
     {
         float generalVolume = _generalVolume.value;
-        _audioMixer.SetFloat("General",  Mathf.Log10(generalVolume) * 20);
+        _audioMixer.SetFloat("Master",  Mathf.Log10(generalVolume) * 20);
     }
     public void SetEffectVolume()
     {

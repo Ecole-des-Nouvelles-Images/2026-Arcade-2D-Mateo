@@ -31,11 +31,11 @@ AudioMixerController:
   m_UpdateMode: 0
   m_ExposedParameters:
   - guid: 2fac6e75c1902ac4dad930b28c6f26b4
-    name: MyExposedParam
+    name: Master
   - guid: e909a3a8d06688c4dabfadc212bbd5e1
-    name: MyExposedParam 1
+    name: Music
   - guid: 6dd6760270d9d6542b5b40a675facdf1
-    name: MyExposedParam 2
+    name: Effect
   m_AudioMixerGroupViews:
   - guids:
     - c46987bc7dbe2a34aa3b081165b814ee
