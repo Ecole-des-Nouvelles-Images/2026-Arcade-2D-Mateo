@@ -17,6 +17,7 @@ public class PlugAndPlayController : MonoBehaviour
 
   public void AddPlayer(PlayerInput input)
   {
+    Debug.Log("add player");
     _inputCount++;
     
     // 2nd player added

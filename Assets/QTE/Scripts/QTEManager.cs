@@ -150,7 +150,7 @@ public class QTEManager : MonoBehaviour
         qte.perfTextSpawnPoints = _qteTextSpawnAreas;
         
         // Change data accordingly
-        qte.SpriteRenderer.sortingOrder = _qteToSpawn;
+        qte.SetSortingOrder(_qteToSpawn);
         qte.Animator.SetTrigger("QTE" + qte.data.keybindIndex + 1);
         
         // TODO: make QTE only executable to one player

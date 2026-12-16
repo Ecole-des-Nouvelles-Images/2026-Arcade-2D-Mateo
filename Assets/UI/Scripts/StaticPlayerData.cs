@@ -14,6 +14,7 @@ public class StaticPlayerData : MonoBehaviour
 
     private void Awake()
     {
+        Debug.Log("awake");
         if (Instance != null && Instance != this) Destroy(this);
         Instance = this;
         

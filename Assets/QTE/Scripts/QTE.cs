@@ -12,22 +12,27 @@ public class QTE : MonoBehaviour
     public QTEData data;
     public bool isPlayer1;
     [SerializeField] private int[] _timingPoints = new int[5];
+
+    [Header("Ring and target")] 
+    [SerializeField] private float _ringShrinkDuration;
+    [SerializeField] private Transform _ring;
+    [SerializeField] private float _targetSpawnDuration;
+    [SerializeField] private Transform _target;
     
     [Header("Perf texts")]
     [SerializeField] private GameObject[] _perfTexts = new GameObject[5];
     [SerializeField] private Transform _perfParent;
     [HideInInspector] public List<Transform> perfTextSpawnPoints; 
 
-    private enum FrameTimings
-    {
-        Bad = 30, 
-        Good = 15, 
-        Super = 10, 
-        Excellent = 4,
-        Perfect = 1
-    }
+    // private enum FrameTimings
+    // {
+    //     Bad = 30, 
+    //     Good = 15, 
+    //     Super = 10, 
+    //     Excellent = 4,
+    //     Perfect = 1
+    // }
 
-    private int _frameCount;
     private bool _hasRingSpawned;
     
     public SpriteRenderer SpriteRenderer { get; private set; }
@@ -37,6 +42,11 @@ public class QTE : MonoBehaviour
     {
         SpriteRenderer = GetComponent<SpriteRenderer>();
         Animator = GetComponent<Animator>();
+
+        // Spawn target
+        _target.localScale = Vector2.zero;
+        DOTween.Sequence().AppendInterval(.3f)
+            .Append(_target.DOScale(Vector2.one, _targetSpawnDuration));
     }
 
     private void OnDestroy()
@@ -44,15 +54,14 @@ public class QTE : MonoBehaviour
         QTEManager.spawnedQTE.Remove(this);
     }
 
-    private void FixedUpdate()
+    private void SpawnRing()
     {
-        if (!_hasRingSpawned) return;
+        _hasRingSpawned = true;
+        _ring.gameObject.SetActive(true);
+        _ring.localScale = Vector2.one;
 
-        _frameCount++;
-        // Debug.Log($"qte n°{SpriteRenderer.sortingOrder}: frame {_frameCount}");
+        _ring.DOScale(Vector2.zero, _ringShrinkDuration);
     }
-
-    private void OnStartAnimFinished() => _hasRingSpawned = true;
 
     public int Evaluate()
     {
@@ -60,21 +69,29 @@ public class QTE : MonoBehaviour
         if (!_hasRingSpawned) return - 1;
         
         ExecuteTween();
-        
-        FrameTimings[] timings = Enum.GetValues(typeof(FrameTimings)).Cast<FrameTimings>().Reverse().ToArray();
-        for (int i = 0; i < timings.Length; i++)
-        {
-            FrameTimings timing = timings[i];
-            _frameCount -= (int)timing;
-            if (_frameCount > 0) continue;
 
-            PerfTextTween(_perfTexts[i]);
-            
-            return _timingPoints[i];
-        }
-        
-        Debug.LogError("Error evaluating QTE, somehow frame count was higher than sum of timings??? current frame count is " + _frameCount);
+        // TODO: change evaluation from timing-based to zone-based
+        // FrameTimings[] timings = Enum.GetValues(typeof(FrameTimings)).Cast<FrameTimings>().Reverse().ToArray();
+        // for (int i = 0; i < timings.Length; i++)
+        // {
+        //     FrameTimings timing = timings[i];
+        //     _frameCount -= (int)timing;
+        //     if (_frameCount > 0) continue;
+        //
+        //     PerfTextTween(_perfTexts[i]);
+        //     
+        //     return _timingPoints[i];
+        // }
+        //
+        // Debug.LogError("Error evaluating QTE, somehow frame count was higher than sum of timings??? current frame count is " + _frameCount);
         return -1;
+    }
+
+    public void SetSortingOrder(int value)
+    {
+        SpriteRenderer.sortingOrder += value * 3;
+        _ring.GetComponent<SpriteRenderer>().sortingOrder += value * 3;
+        _target.GetComponent<SpriteRenderer>().sortingOrder += value * 3;
     }
 
     void PerfTextTween(GameObject prefab)
@@ -97,6 +114,8 @@ public class QTE : MonoBehaviour
 
     void Miss()
     {
+        if (!_hasRingSpawned) return;
+        
         _hasRingSpawned = false;
         
         transform.parent.DOMoveY(transform.position.y - 1f, .6f).SetEase(Ease.Linear);
