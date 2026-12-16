@@ -332,6 +332,7 @@ GameObject:
   - component: {fileID: 9091233738936505669}
   - component: {fileID: 3751662018804981242}
   - component: {fileID: 3951230565997682081}
+  - component: {fileID: 325741956005479320}
   m_Layer: 5
   m_Name: MainMenu
   m_TagString: Untagged
@@ -405,8 +406,6 @@ MonoBehaviour:
   _gamepadLogoP2: {fileID: 8102257828384028565}
   _keyboardLogoP2: {fileID: 4352154942828544575}
   _inputCount: 0
-  _gamepadDetected: 0
-  _keyboardDetected: 0
 --- !u!114 &3751662018804981242
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -534,6 +533,22 @@ MonoBehaviour:
   m_DefaultActionMap: UI
   m_SplitScreenIndex: -1
   m_Camera: {fileID: 0}
+--- !u!114 &325741956005479320
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3420645447178801420}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0d69d9a064ee8404e88be9c8fd2922de, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SoundManager
+  _audioMixer: {fileID: 0}
+  _musicVolume: {fileID: 0}
+  _generalVolume: {fileID: 0}
+  _effectVolume: {fileID: 0}
 --- !u!1 &6009308865120480876
 GameObject:
   m_ObjectHideFlags: 0
@@ -2029,6 +2044,18 @@ PrefabInstance:
       propertyPath: m_OnValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
       value: 2
       objectReference: {fileID: 0}
+    - target: {fileID: 6412140418361901608, guid: d80054ea5b5a022419545f8aeaff3c6f, type: 3}
+      propertyPath: m_OnValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: SetMusicVolume
+      objectReference: {fileID: 0}
+    - target: {fileID: 6412140418361901608, guid: d80054ea5b5a022419545f8aeaff3c6f, type: 3}
+      propertyPath: m_OnValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: SoundManager, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 6412140418361901608, guid: d80054ea5b5a022419545f8aeaff3c6f, type: 3}
+      propertyPath: m_OnValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 8589845135255934152, guid: d80054ea5b5a022419545f8aeaff3c6f, type: 3}
       propertyPath: m_AnchorMax.y
       value: 1
@@ -3263,6 +3290,18 @@ PrefabInstance:
       propertyPath: m_OnValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
       value: 2
       objectReference: {fileID: 0}
+    - target: {fileID: 6412140418361901608, guid: d80054ea5b5a022419545f8aeaff3c6f, type: 3}
+      propertyPath: m_OnValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: SetGeneralVolume
+      objectReference: {fileID: 0}
+    - target: {fileID: 6412140418361901608, guid: d80054ea5b5a022419545f8aeaff3c6f, type: 3}
+      propertyPath: m_OnValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: SoundManager, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 6412140418361901608, guid: d80054ea5b5a022419545f8aeaff3c6f, type: 3}
+      propertyPath: m_OnValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 8589845135255934152, guid: d80054ea5b5a022419545f8aeaff3c6f, type: 3}
       propertyPath: m_AnchorMax.y
       value: 1
@@ -3775,6 +3814,18 @@ PrefabInstance:
     - target: {fileID: 6412140418361901608, guid: d80054ea5b5a022419545f8aeaff3c6f, type: 3}
       propertyPath: m_OnValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
       value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6412140418361901608, guid: d80054ea5b5a022419545f8aeaff3c6f, type: 3}
+      propertyPath: m_OnValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: SetEffectVolume
+      objectReference: {fileID: 0}
+    - target: {fileID: 6412140418361901608, guid: d80054ea5b5a022419545f8aeaff3c6f, type: 3}
+      propertyPath: m_OnValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: SoundManager, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 6412140418361901608, guid: d80054ea5b5a022419545f8aeaff3c6f, type: 3}
+      propertyPath: m_OnValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 8589845135255934152, guid: d80054ea5b5a022419545f8aeaff3c6f, type: 3}
       propertyPath: m_AnchorMax.y
