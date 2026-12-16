@@ -5,33 +5,26 @@ using UnityEngine.InputSystem;
 
 public class QTEInputController : MonoBehaviour
 {
-    private bool IsPlayer1(InputAction.CallbackContext ctxt)
-    {
-        // Debug.Log("id: " + ctxt.control.device.deviceId + "; player 1: " + StaticPlayerData.Instance.player1Device.deviceId);
-        //Debug.Log(StaticPlayerData.Instance.player1Device.description.deviceClass);
-        
-        // return ctxt.control.device.deviceId == StaticPlayerData.Instance.player1Device.deviceId;
-        return true;
-    }
+      public bool isP1;             
     
       public void OnAction1(InputAction.CallbackContext ctxt)
       {
-          if (ctxt.performed) QTEManager.OnKeybindPressed(0, IsPlayer1(ctxt));
+          if (ctxt.performed) QTEManager.OnKeybindPressed(0, isP1);
       }      
       
       public void OnAction2(InputAction.CallbackContext ctxt)
       {
-          if (ctxt.performed) QTEManager.OnKeybindPressed(1, IsPlayer1(ctxt));
+          if (ctxt.performed) QTEManager.OnKeybindPressed(1, isP1);
       }      
       
       public void OnAction3(InputAction.CallbackContext ctxt)
       {
-          if (ctxt.performed) QTEManager.OnKeybindPressed(2, IsPlayer1(ctxt));
+          if (ctxt.performed) QTEManager.OnKeybindPressed(2, isP1);
       }
 
       public void OnAction4(InputAction.CallbackContext ctxt)
       {
-          if (ctxt.performed) QTEManager.OnKeybindPressed(3, IsPlayer1(ctxt));
+          if (ctxt.performed) QTEManager.OnKeybindPressed(3, isP1);
       }
       
       // TODO: all 12 actions (crashout)

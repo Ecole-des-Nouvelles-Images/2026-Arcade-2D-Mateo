@@ -2,135 +2,71 @@ using System;
 using Unity.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 public class PlugAndPlayController : MonoBehaviour
-{ 
-  [Header("P1")]
-  [SerializeField] private GameObject _gamepadLogoP1;
-  [SerializeField] private GameObject _keyboardLogoP1;
+{
+  [Header("Control scheme logos")] 
+  [SerializeField] private Image _p1Scheme;
+  [SerializeField] private Image _p2Scheme;
+  [SerializeField] private Sprite _keyboardLogo;
+  [SerializeField] private Sprite _gamepadLogo;
   
-  [Header("P2")]
-  [SerializeField] private GameObject _gamepadLogoP2;
-  [SerializeField] private GameObject _keyboardLogoP2;
   
-  public float _inputCount;
-  
-  // public bool _gamepadDetected = false;
-  // public bool _keyboardDetected = false;
-  
-  // private InputDevice _inputDeviceP1;
-  // private InputDevice _inputDeviceP2;
-  
+  public int _inputCount;
 
   private void Start()
   {
-    _gamepadLogoP1.SetActive(false);
-    _keyboardLogoP1.SetActive(false);
-    _gamepadLogoP2.SetActive(false);
-    _keyboardLogoP2.SetActive(false);
+    _p1Scheme.enabled = false;
+    _p2Scheme.enabled = false;
+  }
+
+  public void AddPlayer(PlayerInput input)
+  {
+    Debug.Log("added player, device is " + input.currentControlScheme);
     
-    foreach (InputDevice device in GetComponent<PlayerInput>().devices)
+    _inputCount++;
+    
+    // 2nd player added
+    if (_inputCount == 2)
     {
-      Debug.Log(device.description.deviceClass);
+      StaticPlayerData.Instance.isP2Connected = true;
+      StaticPlayerData.Instance.p2UseGamepad = input.currentControlScheme == "Gamepad";
+      input.GetComponent<QTEInputController>().isP1 = false;
+      
+
+      _p2Scheme.sprite = StaticPlayerData.Instance.p2UseGamepad ? _gamepadLogo : _keyboardLogo;
+      _p2Scheme.enabled = true;
+    }
+
+    // First player added
+    else
+    {
+      StaticPlayerData.Instance.isP1Connected = true;
+      StaticPlayerData.Instance.p1UseGamepad = input.currentControlScheme == "Gamepad";
+      
+      _p1Scheme.sprite = StaticPlayerData.Instance.p1UseGamepad ? _gamepadLogo : _keyboardLogo;
+      _p1Scheme.enabled = true;
     }
   }
 
-  private void OnEnable()
+  public void RemovePlayer(PlayerInput input)
   {
-    InputSystem.onDeviceChange += OnDeviceChange;
-    //RefreshingAssignement();
-  }
-
-  private void OnDisable()
-  {
-    InputSystem.onDeviceChange -= OnDeviceChange;
-  }
-
-  // public void AddPlayer(PlayerInput input)
-  // {
-  //   Debug.Log("added player " + input.gameObject.name);
-  // }
-  
-  private void Update()
-  {
-    // if (Keyboard.current != null && Keyboard.current.anyKey.wasPressedThisFrame && !_keyboardDetected)
-    // {
-    //
-    // }
-    //
-    // if(Gamepad.current != null && Gamepad.current.wasUpdatedThisFrame && !_gamepadDetected)
-    // {
-    //
-    // }
-  }
-
-  private void OnDeviceChange(InputDevice device, InputDeviceChange change)
-  {
-    switch (change)
-    {
-      case InputDeviceChange.Added:
-        Debug.Log("Device added: " + device);
-        break;
-      case InputDeviceChange.Removed:
-        Debug.Log("Device removed: " + device);
-        break;
-      case InputDeviceChange.ConfigurationChanged:
-        Debug.Log("Device configuration changed: " + device);
-        break;
-    }
-
-    return;
+    Debug.Log("removed player");
     
-    Debug.Log($"change: {device}, {change}");
-     /*if(change == InputDeviceChange.Added || 
-        change == InputDeviceChange.Removed || 
-        change == InputDeviceChange.Disconnected ||
-        change == InputDeviceChange.Reconnected)
-     {
-       RefreshingAssignement();
-     }*/
-     
-     if (device is Gamepad && change == InputDeviceChange.Added)
-     {
-       //_gamepadDetected = true;
-       _gamepadLogoP1.SetActive(true);
-       _keyboardLogoP1.SetActive(false);
-       _gamepadLogoP2.SetActive(true);
-       _keyboardLogoP2.SetActive(false);
-       Debug.Log("Gamepad Connected");
-       _inputCount++;
-     }     
-     
-     if (device is Keyboard && change == InputDeviceChange.Added)
-     {
-       //_keyboardDetected = true;
-       _keyboardLogoP1.SetActive(true);
-       _gamepadLogoP2.SetActive(false);
-       _keyboardLogoP2.SetActive(true);
-       _gamepadLogoP2.SetActive(false);
-       Debug.Log("Keyboard Connected");
-       _inputCount++;
-     }
-     
-    if (device is Gamepad && change == InputDeviceChange.Disconnected)
+    // 2nd player disconnected
+    if (_inputCount == 2)
     {
-      //_gamepadDetected = false;
-      _gamepadLogoP1.SetActive(false);
-      _gamepadLogoP2.SetActive(false);
-      Debug.Log("Gamepad Disconnected");
-      _inputCount--;
+      StaticPlayerData.Instance.isP2Connected = false;
+      _p2Scheme.enabled = false;
     }
     
-    if (device is Keyboard && change == InputDeviceChange.Disconnected)
+    // 1st player disconnected
+    else
     {
-      //_keyboardDetected = false;
-      _keyboardLogoP1.SetActive(false);
-      _keyboardLogoP2.SetActive(false);
-      Debug.Log("Keyboard Disconnected");
-      _inputCount--;
+      StaticPlayerData.Instance.isP1Connected = false;      
+      _p1Scheme.enabled = false;
     }
+    _inputCount--;
   }
-
-  
-  
 }
