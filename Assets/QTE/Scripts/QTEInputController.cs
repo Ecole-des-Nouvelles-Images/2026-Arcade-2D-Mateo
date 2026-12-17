@@ -5,7 +5,7 @@ using UnityEngine.InputSystem;
 
 public class QTEInputController : MonoBehaviour
 {
-      public bool isP1;             
+      public bool isP1;
     
       public void OnAction1(InputAction.CallbackContext ctxt)
       {
@@ -24,6 +24,7 @@ public class QTEInputController : MonoBehaviour
 
       public void OnAction4(InputAction.CallbackContext ctxt)
       {
+          Debug.Log("m performed");
           if (ctxt.performed) QTEManager.OnKeybindPressed(3, isP1);
       }
       

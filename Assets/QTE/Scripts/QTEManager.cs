@@ -13,7 +13,10 @@ public class QTEManager : MonoBehaviour
     [Header("References")] 
     [SerializeField] private Animator _playersAnimator;
     [SerializeField] private GameObject _qtePrefab;
-    [SerializeField] private List<QTEData> _qteDatas;
+    [SerializeField] private List<QTEData> _qteGamepadDatas;
+    [SerializeField] private List<QTEData> _qteKeyboardDatas;
+    
+    [Header("Spawn")]
     [SerializeField] private List<Transform> _qtePlayer1SpawnAreas;
     [SerializeField] private List<Transform> _qtePlayer2SpawnAreas;
     [SerializeField] private List<Transform> _qteTextSpawnAreas;
@@ -76,7 +79,8 @@ public class QTEManager : MonoBehaviour
         _currentChainTimer += Time.deltaTime;
         if (_currentChainTimer >= _currentSpawnInterval)
         {
-            SpawnQTE();
+            SpawnQTE(true);
+            SpawnQTE(false);
             _currentChainTimer = 0;
             _qteToSpawn--;
         }
@@ -121,6 +125,10 @@ public class QTEManager : MonoBehaviour
         {
             if (qte.data.keybindIndex == keybindIndex)
             {
+                // Check that device is correct
+                if (player1 && StaticPlayerData.Instance.p1UseGamepad != qte.data.useGamepad) continue;
+                if (!player1 && StaticPlayerData.Instance.p2UseGamepad != qte.data.useGamepad) continue;
+                
                 int score = qte.Evaluate();
                 if (score == -1) continue;
                 
@@ -133,13 +141,18 @@ public class QTEManager : MonoBehaviour
         
     }
 
-    private void SpawnQTE()
+    private void SpawnQTE(bool player1)
     {
-        // Get random QTE data
-        int rnd = Random.Range(0, _qteDatas.Count);
-        QTEData data = _qteDatas[rnd];
+        bool gamepad = player1 && StaticPlayerData.Instance.p1UseGamepad || !player1 && StaticPlayerData.Instance.p2UseGamepad;
         
-        Vector2 spawnPos = _qtePlayer1SpawnAreas[Random.Range(0, _qtePlayer1SpawnAreas.Count)].position;
+        // Get random QTE data
+        int rnd = Random.Range(0, gamepad ? _qteGamepadDatas.Count : _qteKeyboardDatas.Count);
+        QTEData data = gamepad ? _qteGamepadDatas[rnd] : _qteKeyboardDatas[rnd];
+
+        // Randomize spawn pos
+        Vector2 spawnPos;
+        if (player1) spawnPos = _qtePlayer1SpawnAreas[Random.Range(0, _qtePlayer1SpawnAreas.Count)].position; 
+        else spawnPos = _qtePlayer2SpawnAreas[Random.Range(0, _qtePlayer2SpawnAreas.Count)].position;
         Vector2 offset = new(Random.Range(-.5f, .5f), Random.Range(-.5f, .5f));
         spawnPos += offset;
         
@@ -151,10 +164,10 @@ public class QTEManager : MonoBehaviour
         
         // Change data accordingly
         qte.SetSortingOrder(_qteToSpawn);
-        qte.Animator.SetTrigger("QTE" + qte.data.keybindIndex + 1);
+        char deviceFirstLetter = player1 ? (StaticPlayerData.Instance.p1UseGamepad ? 'G' : 'K') : (StaticPlayerData.Instance.p2UseGamepad ? 'G' : 'K');
+        qte.Animator.SetTrigger(deviceFirstLetter + "_QTE" + (qte.data.keybindIndex + 1));
         
-        // TODO: make QTE only executable to one player
-        qte.isPlayer1 = true;
+        qte.isPlayer1 = player1;
         
         spawnedQTE.Add(qte);
     }

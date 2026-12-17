@@ -1,0 +1,801 @@
+fileFormatVersion: 2
+guid: ac156f50bb3a6a344a6a36a9b63e7588
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8098095932731784727
+    second: G_QTE_B_0
+  - first:
+      213: 2136824225559254136
+    second: G_QTE_B_1
+  - first:
+      213: -3714928061569657722
+    second: G_QTE_B_2
+  - first:
+      213: 500017194941204488
+    second: G_QTE_B_3
+  - first:
+      213: 7489958724514814121
+    second: G_QTE_B_4
+  - first:
+      213: 2426107066547571442
+    second: G_QTE_B_5
+  - first:
+      213: 4801311107116498192
+    second: G_QTE_B_6
+  - first:
+      213: -8522319704910323903
+    second: G_QTE_B_7
+  - first:
+      213: 991343133094074473
+    second: G_QTE_B_8
+  - first:
+      213: 6022261962468516334
+    second: G_QTE_B_9
+  - first:
+      213: 6444025645375914313
+    second: G_QTE_B_10
+  - first:
+      213: 4974322455617678691
+    second: G_QTE_B_11
+  - first:
+      213: -5541472634044484963
+    second: G_QTE_B_12
+  - first:
+      213: 1569888919101013061
+    second: G_QTE_B_13
+  - first:
+      213: 7422952828703331133
+    second: G_QTE_B_14
+  - first:
+      213: 8363050448812711212
+    second: G_QTE_B_15
+  - first:
+      213: 624526810494084723
+    second: G_QTE_B_16
+  - first:
+      213: 6280036113077013680
+    second: G_QTE_B_17
+  - first:
+      213: -6721118408180996796
+    second: G_QTE_B_18
+  - first:
+      213: 5048277980001907270
+    second: G_QTE_B_19
+  - first:
+      213: -524606913274546945
+    second: G_QTE_B_20
+  - first:
+      213: -8950766064494072858
+    second: G_QTE_B_21
+  - first:
+      213: -3374766363519429442
+    second: G_QTE_B_22
+  - first:
+      213: 2568881027584707808
+    second: G_QTE_B_23
+  - first:
+      213: 3956942512390504735
+    second: G_QTE_B_24
+  - first:
+      213: -3774231214204674636
+    second: G_QTE_B_25
+  - first:
+      213: -6305969096652229330
+    second: G_QTE_B_26
+  - first:
+      213: 7961737735082774931
+    second: G_QTE_B_27
+  - first:
+      213: 28401011411109682
+    second: G_QTE_B_28
+  - first:
+      213: -800120949522252620
+    second: G_QTE_B_29
+  - first:
+      213: -1260584875570335475
+    second: G_QTE_B_30
+  - first:
+      213: 6566188424860610552
+    second: G_QTE_B_31
+  - first:
+      213: 5136889681137535393
+    second: G_QTE_B_32
+  - first:
+      213: -519075784035437930
+    second: G_QTE_B_33
+  - first:
+      213: -15650678268115482
+    second: G_QTE_B_34
+  - first:
+      213: 1048327466360262114
+    second: G_QTE_B_35
+  - first:
+      213: -1283779515316063734
+    second: G_QTE_B_36
+  - first:
+      213: 7833869645045106890
+    second: G_QTE_B_37
+  - first:
+      213: -6523145639866672380
+    second: G_QTE_B_38
+  - first:
+      213: 936894606899575472
+    second: G_QTE_B_39
+  - first:
+      213: 4328687843764278577
+    second: G_QTE_B_40
+  - first:
+      213: 6831616252608073418
+    second: G_QTE_B_41
+  - first:
+      213: 6136220712490062050
+    second: G_QTE_B_42
+  - first:
+      213: 3516496907332870656
+    second: G_QTE_B_43
+  - first:
+      213: 7258254418860296387
+    second: G_QTE_B_44
+  - first:
+      213: 6819059614111535254
+    second: G_QTE_B_45
+  - first:
+      213: -2378071439025934350
+    second: G_QTE_B_46
+  - first:
+      213: -8232410973756616068
+    second: G_QTE_B_47
+  - first:
+      213: 1966625078895531142
+    second: G_QTE_B_48
+  - first:
+      213: -6636433685865401101
+    second: G_QTE_B_49
+  - first:
+      213: -2060092478704684537
+    second: G_QTE_B_50
+  - first:
+      213: 807588977643521162
+    second: G_QTE_B_51
+  - first:
+      213: -3550921568719102747
+    second: G_QTE_B_52
+  - first:
+      213: 8824287058087815734
+    second: G_QTE_B_53
+  - first:
+      213: 8564712952170988508
+    second: G_QTE_B_54
+  - first:
+      213: -6569063788177867834
+    second: G_QTE_B_55
+  - first:
+      213: 3334243945576679667
+    second: G_QTE_B_56
+  - first:
+      213: -4137858102360106169
+    second: G_QTE_B_57
+  - first:
+      213: 3898312714085384682
+    second: G_QTE_B_58
+  - first:
+      213: 5215865004996961165
+    second: G_QTE_B_59
+  - first:
+      213: 3480997159984467169
+    second: G_QTE_B_60
+  - first:
+      213: -8350017784857720577
+    second: G_QTE_B_61
+  - first:
+      213: 8403104592505525408
+    second: G_QTE_B_62
+  - first:
+      213: 6786481647018997169
+    second: G_QTE_B_63
+  - first:
+      213: 1832041340630366270
+    second: G_QTE_B_64
+  - first:
+      213: -8421509236220588292
+    second: G_QTE_B_65
+  - first:
+      213: 3695019705052776248
+    second: G_QTE_B_66
+  - first:
+      213: -6317951432920110029
+    second: G_QTE_B_67
+  - first:
+      213: -2820181800145078955
+    second: G_QTE_B_68
+  - first:
+      213: 8561687852751258326
+    second: G_QTE_B_69
+  - first:
+      213: -3946525515134767708
+    second: G_QTE_B_70
+  - first:
+      213: -3419386639583913515
+    second: G_QTE_B_71
+  - first:
+      213: -3739724177432654881
+    second: G_QTE_B_72
+  - first:
+      213: 1403033479309852192
+    second: G_QTE_B_73
+  - first:
+      213: 1631246099900073005
+    second: G_QTE_B_74
+  - first:
+      213: 5683353361978938193
+    second: G_QTE_B_75
+  - first:
+      213: 8937640376894466383
+    second: G_QTE_B_76
+  - first:
+      213: 9191477991765268166
+    second: G_QTE_B_77
+  - first:
+      213: -5113150790775047293
+    second: G_QTE_B_78
+  - first:
+      213: 598568193178122471
+    second: G_QTE_B_79
+  - first:
+      213: -4727993605721959716
+    second: G_QTE_B_80
+  - first:
+      213: -6315820655099743277
+    second: G_QTE_B_81
+  - first:
+      213: 8298898979868353060
+    second: G_QTE_B_82
+  - first:
+      213: -8503383182680095892
+    second: G_QTE_B_83
+  - first:
+      213: 2369821761474968559
+    second: G_QTE_B_84
+  - first:
+      213: -9145221034778384587
+    second: G_QTE_B_85
+  - first:
+      213: -488296761895483074
+    second: G_QTE_B_86
+  - first:
+      213: 8279681323662174975
+    second: G_QTE_B_87
+  - first:
+      213: -4030125730206984686
+    second: G_QTE_B_88
+  - first:
+      213: 6468078750421770372
+    second: G_QTE_B_89
+  - first:
+      213: -5364074323295921873
+    second: G_QTE_B_90
+  - first:
+      213: -7688211860123045129
+    second: G_QTE_B_91
+  - first:
+      213: 6297196691521534176
+    second: G_QTE_B_92
+  - first:
+      213: 2363772691305897415
+    second: G_QTE_B_93
+  - first:
+      213: 3224884655495122830
+    second: G_QTE_B_94
+  - first:
+      213: 893135614392388346
+    second: G_QTE_B_95
+  - first:
+      213: 1036134049499320149
+    second: G_QTE_B_96
+  - first:
+      213: 5775172417273401668
+    second: G_QTE_B_97
+  - first:
+      213: -2333862302154908691
+    second: G_QTE_B_98
+  - first:
+      213: -1849532559359508127
+    second: G_QTE_B_99
+  - first:
+      213: 702685215624467084
+    second: G_QTE_B_100
+  - first:
+      213: -4799706276417252525
+    second: G_QTE_B_101
+  - first:
+      213: 6639974246689012558
+    second: G_QTE_B_102
+  - first:
+      213: -5884554042382134632
+    second: G_QTE_B_103
+  - first:
+      213: 1013914205968143586
+    second: G_QTE_B_104
+  - first:
+      213: -5029777162719152973
+    second: G_QTE_B_105
+  - first:
+      213: -8876595861893760500
+    second: G_QTE_B_106
+  - first:
+      213: 7735453958542807771
+    second: G_QTE_B_107
+  - first:
+      213: -8148111299159385610
+    second: G_QTE_B_108
+  - first:
+      213: -2998172945396113897
+    second: G_QTE_B_109
+  - first:
+      213: 5481112794219755634
+    second: G_QTE_B_110
+  - first:
+      213: -3409143436591218316
+    second: G_QTE_B_111
+  - first:
+      213: -4456819310535567412
+    second: G_QTE_B_112
+  - first:
+      213: 8613915610654412309
+    second: G_QTE_B_113
+  - first:
+      213: 613194786660116360
+    second: G_QTE_B_114
+  - first:
+      213: 2593823334367223359
+    second: G_QTE_B_115
+  - first:
+      213: 3004796595207063043
+    second: G_QTE_B_116
+  - first:
+      213: 233177518336213631
+    second: G_QTE_B_117
+  - first:
+      213: -5368736676152884417
+    second: G_QTE_B_118
+  - first:
+      213: 6865168633493597236
+    second: G_QTE_B_119
+  - first:
+      213: -8666519647211255526
+    second: G_QTE_B_120
+  - first:
+      213: 5127097375520881596
+    second: G_QTE_B_121
+  - first:
+      213: 6478596287193645287
+    second: G_QTE_B_122
+  - first:
+      213: -4576464932913621755
+    second: G_QTE_B_123
+  - first:
+      213: -3432628762345241365
+    second: G_QTE_B_124
+  - first:
+      213: -2834396333873890325
+    second: G_QTE_B_125
+  - first:
+      213: -3326894908809275992
+    second: G_QTE_B_126
+  - first:
+      213: -1290103407274599364
+    second: G_QTE_B_127
+  - first:
+      213: 751468031455293558
+    second: G_QTE_B_128
+  - first:
+      213: 9209783541648074558
+    second: G_QTE_B_129
+  - first:
+      213: -7437890526850159608
+    second: G_QTE_B_130
+  - first:
+      213: 488267649067954536
+    second: G_QTE_B_131
+  - first:
+      213: -3274886194622180754
+    second: G_QTE_B_132
+  - first:
+      213: -1866994098051853762
+    second: G_QTE_B_133
+  - first:
+      213: 3910176327353991012
+    second: G_QTE_B_134
+  - first:
+      213: 2018952937401050105
+    second: G_QTE_B_135
+  - first:
+      213: 759402084443857999
+    second: G_QTE_B_136
+  - first:
+      213: 8312349687702331623
+    second: G_QTE_B_137
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 512
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WindowsStoreApps
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: G_QTE_B_0
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e18c7c97a8cd9f80800000000000000
+      internalID: -8098095932731784727
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: G_QTE_B_1
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87498efcf4687ad10800000000000000
+      internalID: 2136824225559254136
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: G_QTE_B_2
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 684920c4c9ce17cc0800000000000000
+      internalID: -3714928061569657722
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: G_QTE_B_3
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 808ce065dfa60f600800000000000000
+      internalID: 500017194941204488
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: G_QTE_B_4
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a81b05c6cda1f760800000000000000
+      internalID: 7489958724514814121
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: G_QTE_B_5
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2fa02a0e5834ba120800000000000000
+      internalID: 2426107066547571442
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: G_QTE_B_6
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01df0d3730fa1a240800000000000000
+      internalID: 4801311107116498192
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: G_QTE_B_7
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14f128ea163aab980800000000000000
+      internalID: -8522319704910323903
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: G_QTE_B_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9685892c355f1cd00800000000000000
+      internalID: 991343133094074473
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: G_QTE_B_9
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee16849f85f539350800000000000000
+      internalID: 6022261962468516334
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: G_QTE_B_10
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 941832cbe27cd6950800000000000000
+      internalID: 6444025645375914313
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":3.0,"y":4.0},"gridSpriteSize":{"x":512.0,"y":512.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      G_QTE_B_0: -8098095932731784727
+      G_QTE_B_1: 2136824225559254136
+      G_QTE_B_10: 6444025645375914313
+      G_QTE_B_2: -3714928061569657722
+      G_QTE_B_3: 500017194941204488
+      G_QTE_B_4: 7489958724514814121
+      G_QTE_B_5: 2426107066547571442
+      G_QTE_B_6: 4801311107116498192
+      G_QTE_B_7: -8522319704910323903
+      G_QTE_B_8: 991343133094074473
+      G_QTE_B_9: 6022261962468516334
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

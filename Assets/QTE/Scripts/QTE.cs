@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using DG.Tweening;
 using TMPro;
+using UnityEditor;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
 using Random = UnityEngine.Random;
@@ -24,34 +25,35 @@ public class QTE : MonoBehaviour
     [SerializeField] private Transform _perfParent;
     [HideInInspector] public List<Transform> perfTextSpawnPoints; 
 
-    // private enum FrameTimings
-    // {
-    //     Bad = 30, 
-    //     Good = 15, 
-    //     Super = 10, 
-    //     Excellent = 4,
-    //     Perfect = 1
-    // }
-
     private bool _hasRingSpawned;
+    private Sequence _ringShrinkSeq;
+    private QTERingData _ringData;
     
     public SpriteRenderer SpriteRenderer { get; private set; }
     public Animator Animator { get; private set; }
+    
 
     private void Awake()
     {
         SpriteRenderer = GetComponent<SpriteRenderer>();
         Animator = GetComponent<Animator>();
+        _ringData = _ring.GetComponent<QTERingData>();
 
         // Spawn target
         _target.localScale = Vector2.zero;
         DOTween.Sequence().AppendInterval(.3f)
             .Append(_target.DOScale(Vector2.one, _targetSpawnDuration));
+
     }
 
     private void OnDestroy()
     {
         QTEManager.spawnedQTE.Remove(this);
+    }
+
+    private void FixedUpdate()
+    {
+        if (_ringData.CollisionCount >= 1) Miss();
     }
 
     private void SpawnRing()
@@ -60,7 +62,9 @@ public class QTE : MonoBehaviour
         _ring.gameObject.SetActive(true);
         _ring.localScale = Vector2.one;
 
-        _ring.DOScale(Vector2.zero, _ringShrinkDuration);
+        _ringShrinkSeq = DOTween.Sequence();
+        _ringShrinkSeq.Append(_ring.DOScale(Vector2.zero, _ringShrinkDuration))
+            .OnComplete(Miss);
     }
 
     public int Evaluate()
@@ -117,17 +121,25 @@ public class QTE : MonoBehaviour
         if (!_hasRingSpawned) return;
         
         _hasRingSpawned = false;
-        
         transform.parent.DOMoveY(transform.position.y - 1f, .6f).SetEase(Ease.Linear);
-        transform.DOShakePosition(.6f, new Vector3(1, 1, 0) * .08f, 40, 90).SetEase(Ease.Linear);
-        transform.GetComponent<SpriteRenderer>().DOFade(0, .6f);
         
-        Destroy(gameObject ,.6f);
+        // Shake
+        transform.DOShakePosition(.6f, new Vector3(1, 1, 0) * .08f, 40, 90).SetEase(Ease.Linear);
+        _ring.DOShakePosition(.6f, new Vector3(1, 1, 0) * .08f, 40, 90).SetEase(Ease.Linear);
+        _target.DOShakePosition(.6f, new Vector3(1, 1, 0) * .08f, 40, 90).SetEase(Ease.Linear);
+        
+        // Fade
+        transform.GetComponent<SpriteRenderer>().DOFade(0, .6f);
+        _ring.GetComponent<SpriteRenderer>().DOFade(0, .6f);
+        _target.GetComponent<SpriteRenderer>().DOFade(0, .6f);
+        
+        Destroy(transform.parent.gameObject ,.6f);
     }
 
     void ExecuteTween()
     {
         _hasRingSpawned = false;
+        _ringShrinkSeq.Kill();
         
         // Freeze anim
         GetComponent<Animator>().speed = 0;
@@ -135,13 +147,17 @@ public class QTE : MonoBehaviour
         float randX = Random.Range(-1f, 1f);
 
         transform.DOMoveX(transform.position.x + randX, .6f).SetEase(Ease.Linear);
-        transform.GetComponent<SpriteRenderer>().DOFade(0, .6f);
         transform.DORotate(transform.localEulerAngles + ((randX >= 0) ? Vector3.forward * 180 : Vector3.back * 180), .6f).SetEase(Ease.Linear);
+        
+        // Fade
+        transform.GetComponent<SpriteRenderer>().DOFade(0, .6f);
+        _ring.GetComponent<SpriteRenderer>().DOFade(0, .6f);
+        _target.GetComponent<SpriteRenderer>().DOFade(0, .6f);
 
         Rigidbody2D rb = gameObject.GetComponent<Rigidbody2D>();
         rb.bodyType = RigidbodyType2D.Dynamic;
         rb.AddForce(Vector2.up * 3, ForceMode2D.Impulse);
         
-        Destroy(gameObject, .6f);
+        Destroy(transform.parent.gameObject, .6f);
     }
 }

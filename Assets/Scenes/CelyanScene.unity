@@ -808,7 +808,7 @@ Transform:
   m_GameObject: {fileID: 1229005571}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 3, y: 1, z: 0}
+  m_LocalPosition: {x: 3.5, y: 1.5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -842,7 +842,7 @@ Transform:
   m_GameObject: {fileID: 1357978374}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -2.5, y: 1, z: 0}
+  m_LocalPosition: {x: -3.5, y: 1.5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -1077,6 +1077,10 @@ PrefabInstance:
       propertyPath: _environnement3
       value: 
       objectReference: {fileID: 778101939}
+    - target: {fileID: 3951230565997682081, guid: f757d9e1a4f8d0941bbd41e194e86724, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4009553900468643058, guid: f757d9e1a4f8d0941bbd41e194e86724, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -1149,7 +1153,8 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 3951230565997682081, guid: f757d9e1a4f8d0941bbd41e194e86724, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -1370,6 +1375,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1021170393421646443, guid: 0bd5fe950cb621140aa6b3073d2582ee, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4977681498972265263, guid: 0bd5fe950cb621140aa6b3073d2582ee, type: 3}
       propertyPath: m_Name
       value: Players
@@ -1415,6 +1424,54 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6988456560184335512, guid: 0bd5fe950cb621140aa6b3073d2582ee, type: 3}
+      propertyPath: _qteDatas.Array.size
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 6988456560184335512, guid: 0bd5fe950cb621140aa6b3073d2582ee, type: 3}
+      propertyPath: '_qteDatas.Array.data[3]'
+      value: 
+      objectReference: {fileID: 11400000, guid: d376c0ad0750f2c49820d11e88965a14, type: 2}
+    - target: {fileID: 6988456560184335512, guid: 0bd5fe950cb621140aa6b3073d2582ee, type: 3}
+      propertyPath: _qteGamepadDatas.Array.size
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 6988456560184335512, guid: 0bd5fe950cb621140aa6b3073d2582ee, type: 3}
+      propertyPath: _qteKeyboardDatas.Array.size
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 6988456560184335512, guid: 0bd5fe950cb621140aa6b3073d2582ee, type: 3}
+      propertyPath: '_qteGamepadDatas.Array.data[0]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 41c4156221f7a5e4c9692f5fcc8eed2b, type: 2}
+    - target: {fileID: 6988456560184335512, guid: 0bd5fe950cb621140aa6b3073d2582ee, type: 3}
+      propertyPath: '_qteGamepadDatas.Array.data[1]'
+      value: 
+      objectReference: {fileID: 11400000, guid: bc07725b60b4d264e8bab3c2fc2fdf00, type: 2}
+    - target: {fileID: 6988456560184335512, guid: 0bd5fe950cb621140aa6b3073d2582ee, type: 3}
+      propertyPath: '_qteGamepadDatas.Array.data[2]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 6a82c9dfba98ba048958d95e56a77599, type: 2}
+    - target: {fileID: 6988456560184335512, guid: 0bd5fe950cb621140aa6b3073d2582ee, type: 3}
+      propertyPath: '_qteGamepadDatas.Array.data[3]'
+      value: 
+      objectReference: {fileID: 11400000, guid: d376c0ad0750f2c49820d11e88965a14, type: 2}
+    - target: {fileID: 6988456560184335512, guid: 0bd5fe950cb621140aa6b3073d2582ee, type: 3}
+      propertyPath: '_qteKeyboardDatas.Array.data[0]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 88deac88efa61dc4681deb0049c15c01, type: 2}
+    - target: {fileID: 6988456560184335512, guid: 0bd5fe950cb621140aa6b3073d2582ee, type: 3}
+      propertyPath: '_qteKeyboardDatas.Array.data[1]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 1b813070ce73a5a44b6989e30d4a27fe, type: 2}
+    - target: {fileID: 6988456560184335512, guid: 0bd5fe950cb621140aa6b3073d2582ee, type: 3}
+      propertyPath: '_qteKeyboardDatas.Array.data[2]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 72a195008c1ee0d479f5e3ac1aa0531d, type: 2}
+    - target: {fileID: 6988456560184335512, guid: 0bd5fe950cb621140aa6b3073d2582ee, type: 3}
+      propertyPath: '_qteKeyboardDatas.Array.data[3]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 55dd1e2df2c3da74cbc99f0d2b7fbd54, type: 2}
+    - target: {fileID: 6988456560184335512, guid: 0bd5fe950cb621140aa6b3073d2582ee, type: 3}
       propertyPath: '_qteTextSpawnAreas.Array.data[0]'
       value: 
       objectReference: {fileID: 0}
@@ -1442,7 +1499,52 @@ PrefabInstance:
       propertyPath: '_qtePlayer2SpawnAreas.Array.data[2]'
       value: 
       objectReference: {fileID: 1017630634}
-    m_RemovedComponents: []
+    - target: {fileID: 6988456560184335512, guid: 0bd5fe950cb621140aa6b3073d2582ee, type: 3}
+      propertyPath: _spawnInterval.m_Curve.Array.data[0].value
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6988456560184335512, guid: 0bd5fe950cb621140aa6b3073d2582ee, type: 3}
+      propertyPath: _spawnInterval.m_Curve.Array.data[1].value
+      value: 0.7
+      objectReference: {fileID: 0}
+    - target: {fileID: 6988456560184335512, guid: 0bd5fe950cb621140aa6b3073d2582ee, type: 3}
+      propertyPath: _spawnInterval.m_Curve.Array.data[0].inSlope
+      value: -1.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 6988456560184335512, guid: 0bd5fe950cb621140aa6b3073d2582ee, type: 3}
+      propertyPath: _spawnInterval.m_Curve.Array.data[1].inSlope
+      value: -1.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 6988456560184335512, guid: 0bd5fe950cb621140aa6b3073d2582ee, type: 3}
+      propertyPath: _spawnInterval.m_Curve.Array.data[0].outSlope
+      value: -1.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 6988456560184335512, guid: 0bd5fe950cb621140aa6b3073d2582ee, type: 3}
+      propertyPath: _spawnInterval.m_Curve.Array.data[1].outSlope
+      value: -1.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 6988456560184335512, guid: 0bd5fe950cb621140aa6b3073d2582ee, type: 3}
+      propertyPath: _difficultyOverTime.m_Curve.Array.data[1].time
+      value: 60
+      objectReference: {fileID: 0}
+    - target: {fileID: 6988456560184335512, guid: 0bd5fe950cb621140aa6b3073d2582ee, type: 3}
+      propertyPath: _difficultyOverTime.m_Curve.Array.data[0].inSlope
+      value: 0.016666668
+      objectReference: {fileID: 0}
+    - target: {fileID: 6988456560184335512, guid: 0bd5fe950cb621140aa6b3073d2582ee, type: 3}
+      propertyPath: _difficultyOverTime.m_Curve.Array.data[1].inSlope
+      value: 0.016666668
+      objectReference: {fileID: 0}
+    - target: {fileID: 6988456560184335512, guid: 0bd5fe950cb621140aa6b3073d2582ee, type: 3}
+      propertyPath: _difficultyOverTime.m_Curve.Array.data[0].outSlope
+      value: 0.016666668
+      objectReference: {fileID: 0}
+    - target: {fileID: 6988456560184335512, guid: 0bd5fe950cb621140aa6b3073d2582ee, type: 3}
+      propertyPath: _difficultyOverTime.m_Curve.Array.data[1].outSlope
+      value: 0.016666668
+      objectReference: {fileID: 0}
+    m_RemovedComponents:
+    - {fileID: 1021170393421646443, guid: 0bd5fe950cb621140aa6b3073d2582ee, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []

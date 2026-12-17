@@ -16,11 +16,14 @@ public class PlugAndPlayController : MonoBehaviour
   public int inputCount;
   private bool _addPlayerNextFrame;
 
-  public void AddPlayerNextFrame(PlayerInput input) => DOTween.Sequence().AppendInterval(0.01f).OnComplete(() => AddPlayer(input));
+  public void AddPlayerNextFrame(PlayerInput input)
+  {
+    if (StaticPlayerData.Instance != null) AddPlayer(input);
+    else DOTween.Sequence().AppendInterval(0.01f).OnComplete(() => AddPlayer(input));
+  }
 
   public void AddPlayer(PlayerInput input)
   {
-    Debug.Log("add player");
     inputCount++;
     
     // 2nd player added
