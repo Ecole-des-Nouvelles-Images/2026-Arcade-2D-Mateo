@@ -44,11 +44,11 @@ public class MainMenuManager : MonoBehaviour
 
     private void Update()
     {
-        if (_plugAndPlayController._inputCount == 2 && startButtonPressed)
+        if (_plugAndPlayController.inputCount == 2 && startButtonPressed)
         {
             StartGame();
         }
-        else if (_plugAndPlayController._inputCount < 2 &&  startButtonPressed)
+        else if (_plugAndPlayController.inputCount < 2 &&  startButtonPressed)
         {
             Debug.Log("Need 2 Rivals for launch"); 
             startButtonPressed = false;

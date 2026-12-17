@@ -1061,6 +1061,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: -25
       objectReference: {fileID: 0}
+    - target: {fileID: 3751662018804981242, guid: f757d9e1a4f8d0941bbd41e194e86724, type: 3}
+      propertyPath: m_PlayerJoinedEvent.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: AddPlayerNextFrame
+      objectReference: {fileID: 0}
     - target: {fileID: 3913967413655252311, guid: f757d9e1a4f8d0941bbd41e194e86724, type: 3}
       propertyPath: _environnement1
       value: 

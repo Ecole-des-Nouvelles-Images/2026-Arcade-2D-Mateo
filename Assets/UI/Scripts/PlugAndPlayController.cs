@@ -1,4 +1,5 @@
 using System;
+using DG.Tweening;
 using Unity.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -12,16 +13,18 @@ public class PlugAndPlayController : MonoBehaviour
   [SerializeField] private Sprite _keyboardLogo;
   [SerializeField] private Sprite _gamepadLogo;
   
-  
-  public int _inputCount;
+  public int inputCount;
+  private bool _addPlayerNextFrame;
+
+  public void AddPlayerNextFrame(PlayerInput input) => DOTween.Sequence().AppendInterval(0.01f).OnComplete(() => AddPlayer(input));
 
   public void AddPlayer(PlayerInput input)
   {
     Debug.Log("add player");
-    _inputCount++;
+    inputCount++;
     
     // 2nd player added
-    if (_inputCount == 2)
+    if (inputCount == 2)
     {
       StaticPlayerData.Instance.isP2Connected = true;
       StaticPlayerData.Instance.p2UseGamepad = input.currentControlScheme == "Gamepad";
@@ -48,7 +51,7 @@ public class PlugAndPlayController : MonoBehaviour
     Debug.Log("removed player");
     
     // 2nd player disconnected
-    if (_inputCount == 2)
+    if (inputCount == 2)
     {
       StaticPlayerData.Instance.isP2Connected = false;
       _p2Scheme.enabled = false;
@@ -60,6 +63,6 @@ public class PlugAndPlayController : MonoBehaviour
       StaticPlayerData.Instance.isP1Connected = false;      
       _p1Scheme.enabled = false;
     }
-    _inputCount--;
+    inputCount--;
   }
 }
