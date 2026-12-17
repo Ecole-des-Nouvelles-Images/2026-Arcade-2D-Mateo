@@ -92,7 +92,7 @@ public class MainMenuManager : MonoBehaviour
         _environnement2.SetActive(false);
         _environnement3.SetActive(false);
         _healthSystem.SetActive(true);
-
+        
         ActionsBus.OnGameBegin();
     }
     
