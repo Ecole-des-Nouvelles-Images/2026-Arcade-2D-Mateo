@@ -24,7 +24,6 @@ public class QTEInputController : MonoBehaviour
 
       public void OnAction4(InputAction.CallbackContext ctxt)
       {
-          Debug.Log("m performed");
           if (ctxt.performed) QTEManager.OnKeybindPressed(3, isP1);
       }
       

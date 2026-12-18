@@ -10,6 +10,10 @@ public class QTEManager : MonoBehaviour
     [SerializeField] private AnimationCurve _spawnInterval;
     [SerializeField] private AnimationCurve _chainAmount;
 
+    [Header("Sprites")] 
+    [SerializeField] private Sprite[] _targetSprites = new Sprite[2];
+    [SerializeField] private Sprite[] _ringSprites = new Sprite[2];
+
     [Header("References")] 
     [SerializeField] private Animator _playersAnimator;
     [SerializeField] private GameObject _qtePrefab;
@@ -19,7 +23,7 @@ public class QTEManager : MonoBehaviour
     [Header("Spawn")]
     [SerializeField] private List<Transform> _qtePlayer1SpawnAreas;
     [SerializeField] private List<Transform> _qtePlayer2SpawnAreas;
-    [SerializeField] private List<Transform> _qteTextSpawnAreas;
+    [SerializeField] private Transform[] _perfTextSpawnPoints = new Transform[2]; 
 
     public static List<QTE> spawnedQTE = new();
     public static Action<int, bool> OnKeybindPressed;
@@ -88,8 +92,6 @@ public class QTEManager : MonoBehaviour
 
     private void EvaluateSeries()
     {
-        Debug.Log("finished all QTEs, time to evaluate everything");
-
         _playersAnimator.SetBool("Attack", true);
         
         _qtePhaseStarted = false;
@@ -97,9 +99,6 @@ public class QTEManager : MonoBehaviour
 
     private void StartQTESeries()
     {
-        Debug.Log($"static player data --> p1 connected: {StaticPlayerData.Instance.isP1Connected}, p1 gamepad: {StaticPlayerData.Instance.p1UseGamepad}, " +
-                  $"p2 connected: {StaticPlayerData.Instance.isP2Connected}, p2 gamepad: {StaticPlayerData.Instance.p2UseGamepad}, ");
-        
         _normalizedDifficulty = _difficultyOverTime.Evaluate(_timeSinceStart);
         _currentSpawnInterval = _spawnInterval.Evaluate(_normalizedDifficulty);
         _qteToSpawn = Mathf.RoundToInt(_chainAmount.Evaluate(_normalizedDifficulty));
@@ -123,20 +122,19 @@ public class QTEManager : MonoBehaviour
         
         foreach (QTE qte in spawnedQTE)
         {
-            if (qte.data.keybindIndex == keybindIndex)
-            {
-                // Check that device is correct
-                if (player1 && StaticPlayerData.Instance.p1UseGamepad != qte.data.useGamepad) continue;
-                if (!player1 && StaticPlayerData.Instance.p2UseGamepad != qte.data.useGamepad) continue;
+            if (qte.data.keybindIndex != keybindIndex) continue;
+            
+            // Check that device is correct
+            if (player1 && StaticPlayerData.Instance.p1UseGamepad != qte.data.useGamepad) continue;
+            if (!player1 && StaticPlayerData.Instance.p2UseGamepad != qte.data.useGamepad) continue;
                 
-                int score = qte.Evaluate();
-                if (score == -1) continue;
+            int score = qte.Evaluate();
+            if (score <= 0) continue;
                 
-                if (player1 && qte.isPlayer1) _player1Score += score;
-                else if (!player1 && !qte.isPlayer1) _player2Score += score;
-                else continue;
-                break;
-            }
+            if (player1 && qte.isPlayer1) _player1Score += score;
+            else if (!player1 && !qte.isPlayer1) _player2Score += score;
+            else continue;
+            break;
         }
         
     }
@@ -161,7 +159,11 @@ public class QTEManager : MonoBehaviour
         QTE qte = qteGo.transform.GetChild(0).GetComponent<QTE>();
         
         qte.data = data;
-        qte.perfTextSpawnPoints = _qteTextSpawnAreas;
+        qte.RingData.useGamepad = data.useGamepad;
+        
+        qte.perfTextSpawnPoint = _perfTextSpawnPoints[(player1 ? 0 : 1)];
+        qte.Target.GetComponent<SpriteRenderer>().sprite = _targetSprites[gamepad ? 0 : 1];
+        qte.Ring.GetComponent<SpriteRenderer>().sprite = _ringSprites[gamepad ? 0 : 1];
         
         // Change data accordingly
         qte.SetSortingOrder(_qteToSpawn);

@@ -14,16 +14,17 @@ public class QTE : MonoBehaviour
     public bool isPlayer1;
     [SerializeField] private int[] _timingPoints = new int[5];
 
-    [Header("Ring and target")] 
+    [Header("Ring")] 
     [SerializeField] private float _ringShrinkDuration;
     [SerializeField] private Transform _ring;
+    
+    [Header("Target")]
     [SerializeField] private float _targetSpawnDuration;
     [SerializeField] private Transform _target;
     
     [Header("Perf texts")]
     [SerializeField] private GameObject _perfText;
-    [SerializeField] private Transform _perfParent;
-    [HideInInspector] public List<Transform> perfTextSpawnPoints; 
+    [HideInInspector] public Transform perfTextSpawnPoint; 
 
     private bool _hasRingSpawned;
     private Sequence _ringShrinkSeq;
@@ -31,6 +32,9 @@ public class QTE : MonoBehaviour
     
     public SpriteRenderer SpriteRenderer { get; private set; }
     public Animator Animator { get; private set; }
+    public QTERingData RingData => _ringData;
+    public Transform Target => _target;
+    public Transform Ring => _ring;
     
 
     private void Awake()
@@ -43,7 +47,6 @@ public class QTE : MonoBehaviour
         _target.localScale = Vector2.zero;
         DOTween.Sequence().AppendInterval(.3f)
             .Append(_target.DOScale(Vector2.one, _targetSpawnDuration));
-
     }
 
     private void OnDestroy()
@@ -73,11 +76,12 @@ public class QTE : MonoBehaviour
         // Clicked too early, don't execute QTE
         if (!_hasRingSpawned) return - 1;
         
-        ExecuteTween();
-        PerfTextTween(_ringData.CollisionCount);
-
         int score = _timingPoints[_ringData.CollisionCount];
-        Debug.Log("score " + score);
+        if (score == 0) return 0; // Dont execute QTE if no perf obtained
+        
+        ExecuteTween();
+        if (_ringData.CollisionCount > 0) PerfTextTween(_ringData.CollisionCount - 1);
+
         return score;
     }
 
@@ -93,19 +97,9 @@ public class QTE : MonoBehaviour
         GameObject perfTxt = Instantiate(_perfText, transform.position + Vector3.up * .5f, Quaternion.identity);
         perfTxt.GetComponent<Animator>().SetTrigger(Enum.GetNames(typeof(PerfNames))[count]);
         Destroy(perfTxt, 1.5f);
-        // RectTransform rt = perfTxt.GetComponent<RectTransform>();
-        // TextMeshProUGUI text = rt.GetComponent<TextMeshProUGUI>();
 
-        // Move and rotate
-        // rt.localEulerAngles = new Vector3(0, 0, Random.Range(-1f, 1f) * 15);
-        // rt.DOAnchorPosY(rt.anchoredPosition.y + 130, .65f).SetEase(Ease.Linear);
-        //
-        // // Fade sequence
-        // Sequence s = DOTween.Sequence();
-        // text.color = new Color(text.color.r, text.color.b, text.color.b, 0);
-        // s.Append(text.DOFade(1, .15f));
-        // s.AppendInterval(.3f);
-        // s.Append(text.DOFade(0, .2f));
+        perfTxt.transform.position = perfTextSpawnPoint.position;
+        perfTxt.transform.position += new Vector3(Random.Range(-2f, 2f), Random.Range(-.5f, .1f));
     }
 
     void Miss()

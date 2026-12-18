@@ -3,35 +3,41 @@ using UnityEngine;
 
 public class QTERingData : MonoBehaviour
 {
-    [SerializeField] private List<CircleCollider2D> _perfColliders;
-    private CircleCollider2D _ringCollider;
+    [HideInInspector] public bool useGamepad;
+    [SerializeField] private List<CircleCollider2D> _gamepadPerfColliders;
+    [SerializeField] private List<BoxCollider2D> _keyboardPerfColliders;
+    
+    private CircleCollider2D _ringCircleCollider;
+    private BoxCollider2D _ringBoxCollider;
     
     public int CollisionCount
     {
         get
         {
             int count = 0;
-            foreach (CircleCollider2D circle in _perfColliders)
+            if (useGamepad)
             {
-                if (_ringCollider.radius * transform.localScale.x <= circle.radius) count++;
+                foreach (CircleCollider2D circle in _gamepadPerfColliders)
+                {
+                    if (_ringCircleCollider.radius * transform.localScale.x <= circle.radius) count++;
+                }
+                return count;
             }
 
+            foreach (BoxCollider2D box in _keyboardPerfColliders)
+            {
+                if (_ringBoxCollider.bounds.size.x * transform.localScale.x <= box.bounds.size.x) count++;
+            }
             return count;
         }
     }
 
     private void Awake()
     {
-        _ringCollider = GetComponent<CircleCollider2D>();
+        _ringCircleCollider = GetComponent<CircleCollider2D>();
+        _ringBoxCollider = GetComponent<BoxCollider2D>();
+
+        _ringCircleCollider.enabled = useGamepad;
+        _ringBoxCollider.enabled = !useGamepad;
     }
-    
-    // private void OnTriggerEnter2D(Collider2D other)
-    // {
-    //     Debug.Log($"other parent: {other.transform.parent.parent}, own parent: {transform.parent.parent}, equality: {other.transform.parent.parent == transform.parent.parent}");
-    //     Debug.Break();
-    //     if (other.transform.parent.parent != transform.parent.parent) return;
-    //     Debug.Log("collision!!!");
-    //
-    //     CollisionCount++;
-    // }
 }

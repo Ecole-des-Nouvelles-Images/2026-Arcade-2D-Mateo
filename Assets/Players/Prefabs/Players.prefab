@@ -9,7 +9,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5238415068315383901}
-  - component: {fileID: 1021170393421646443}
   - component: {fileID: 505859704023714285}
   - component: {fileID: 6988456560184335512}
   - component: {fileID: 2325987219607961353}
@@ -36,19 +35,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1021170393421646443
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4977681498972265263}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 128ca67e91beb064e83e1d360e3c3d62, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::QTEInputController
-  isP1: 0
 --- !u!114 &505859704023714285
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -61,6 +47,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: af291a7be17704c4991011602d0fb29a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StaticPlayerData
+  isP1Connected: 0
+  p1UseGamepad: 0
+  isP2Connected: 0
+  p2UseGamepad: 0
 --- !u!114 &6988456560184335512
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -79,17 +69,17 @@ MonoBehaviour:
     - serializedVersion: 3
       time: 0
       value: 0
-      inSlope: 0.033333335
-      outSlope: 0.033333335
+      inSlope: 0.016666668
+      outSlope: 0.016666668
       tangentMode: 34
       weightedMode: 0
       inWeight: 0
       outWeight: 0.33333334
     - serializedVersion: 3
-      time: 30
+      time: 60
       value: 1
-      inSlope: 0.033333335
-      outSlope: 0.033333335
+      inSlope: 0.016666668
+      outSlope: 0.016666668
       tangentMode: 34
       weightedMode: 0
       inWeight: 0.33333334
@@ -102,18 +92,18 @@ MonoBehaviour:
     m_Curve:
     - serializedVersion: 3
       time: 0
-      value: 1
-      inSlope: -0.5
-      outSlope: -0.5
+      value: 2
+      inSlope: -1.3
+      outSlope: -1.3
       tangentMode: 34
       weightedMode: 0
       inWeight: 0
       outWeight: 0.33333334
     - serializedVersion: 3
       time: 1
-      value: 0.5
-      inSlope: -0.5
-      outSlope: -0.5
+      value: 0.7
+      inSlope: -1.3
+      outSlope: -1.3
       tangentMode: 34
       weightedMode: 0
       inWeight: 0.33333334
@@ -147,10 +137,16 @@ MonoBehaviour:
     m_RotationOrder: 4
   _playersAnimator: {fileID: 2325987219607961353}
   _qtePrefab: {fileID: 6676846017868884267, guid: edef70e84f6b6d54dbf39e4a98f8f090, type: 3}
-  _qteDatas:
+  _qteGamepadDatas:
   - {fileID: 11400000, guid: 41c4156221f7a5e4c9692f5fcc8eed2b, type: 2}
   - {fileID: 11400000, guid: bc07725b60b4d264e8bab3c2fc2fdf00, type: 2}
   - {fileID: 11400000, guid: 6a82c9dfba98ba048958d95e56a77599, type: 2}
+  - {fileID: 11400000, guid: d376c0ad0750f2c49820d11e88965a14, type: 2}
+  _qteKeyboardDatas:
+  - {fileID: 11400000, guid: 88deac88efa61dc4681deb0049c15c01, type: 2}
+  - {fileID: 11400000, guid: 1b813070ce73a5a44b6989e30d4a27fe, type: 2}
+  - {fileID: 11400000, guid: 72a195008c1ee0d479f5e3ac1aa0531d, type: 2}
+  - {fileID: 11400000, guid: 55dd1e2df2c3da74cbc99f0d2b7fbd54, type: 2}
   _qtePlayer1SpawnAreas:
   - {fileID: 0}
   - {fileID: 0}
@@ -159,7 +155,8 @@ MonoBehaviour:
   - {fileID: 0}
   - {fileID: 0}
   - {fileID: 0}
-  _qteTextSpawnAreas:
+  _perfTextSpawnPoints:
+  - {fileID: 0}
   - {fileID: 0}
 --- !u!95 &2325987219607961353
 Animator:
@@ -230,9 +227,9 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 1
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7482667652216324306, guid: 7bfc79dd7b946fb4ebdc43d2b09ae76e, type: 3}
+  m_Sprite: {fileID: 725187206533904701, guid: 9a10dba66c313a64bbf5cd5da9dc6419, type: 3}
   m_Color: {r: 0, g: 0, b: 0, a: 1}
   m_FlipX: 0
   m_FlipY: 0
