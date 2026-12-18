@@ -42,7 +42,7 @@ ParticleSystem:
   m_GameObject: {fileID: 1112296652837332439}
   serializedVersion: 8
   lengthInSec: 3
-  simulationSpeed: 1
+  simulationSpeed: 0.3
   stopAction: 0
   cullingMode: 0
   ringBufferMode: 0
@@ -635,18 +635,63 @@ ParticleSystem:
         m_RotationOrder: 4
     curve:
       serializedVersion: 3
-      minMaxState: 3
-      scalar: -0.7853981
-      minScalar: 0.7853982
+      minMaxState: 1
+      scalar: 3.1415925
+      minScalar: 0
       maxCurve:
         serializedVersion: 2
-        m_Curve: []
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: -1
+          inSlope: 1.9393694
+          outSlope: 1.9393694
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 1
+          outWeight: 0.06107171
+        - serializedVersion: 3
+          time: 0.8388752
+          value: 0.30428806
+          inSlope: -3.914534
+          outSlope: -3.914534
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0.09459794
+          outWeight: 0.3646738
+        - serializedVersion: 3
+          time: 0.96551514
+          value: -1
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0.33333334
+          outWeight: 0.33333334
         m_PreInfinity: 2
         m_PostInfinity: 2
         m_RotationOrder: 4
       minCurve:
         serializedVersion: 2
-        m_Curve: []
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: 1
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0.33333334
+          outWeight: 0.33333334
+        - serializedVersion: 3
+          time: 1
+          value: 1
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0.33333334
+          outWeight: 0.33333334
         m_PreInfinity: 2
         m_PostInfinity: 2
         m_RotationOrder: 4
@@ -1213,7 +1258,7 @@ ParticleSystem:
     strength:
       serializedVersion: 3
       minMaxState: 0
-      scalar: 1
+      scalar: -2
       minScalar: 1
       maxCurve:
         serializedVersion: 2
@@ -2319,7 +2364,7 @@ ParticleSystemRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 1
   m_MaskInteraction: 0
   m_RenderMode: 0
   m_MeshDistribution: 0
