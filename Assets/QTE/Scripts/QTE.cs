@@ -21,7 +21,7 @@ public class QTE : MonoBehaviour
     [SerializeField] private Transform _target;
     
     [Header("Perf texts")]
-    [SerializeField] private GameObject[] _perfTexts = new GameObject[5];
+    [SerializeField] private GameObject _perfText;
     [SerializeField] private Transform _perfParent;
     [HideInInspector] public List<Transform> perfTextSpawnPoints; 
 
@@ -53,7 +53,8 @@ public class QTE : MonoBehaviour
 
     private void FixedUpdate()
     {
-        if (_ringData.CollisionCount >= 1) Miss();
+        // If all 5 perf colliders, miss
+        if (_ringData.CollisionCount >= 5) Miss();
     }
 
     private void SpawnRing()
@@ -73,22 +74,11 @@ public class QTE : MonoBehaviour
         if (!_hasRingSpawned) return - 1;
         
         ExecuteTween();
+        PerfTextTween(_ringData.CollisionCount);
 
-        // TODO: change evaluation from timing-based to zone-based
-        // FrameTimings[] timings = Enum.GetValues(typeof(FrameTimings)).Cast<FrameTimings>().Reverse().ToArray();
-        // for (int i = 0; i < timings.Length; i++)
-        // {
-        //     FrameTimings timing = timings[i];
-        //     _frameCount -= (int)timing;
-        //     if (_frameCount > 0) continue;
-        //
-        //     PerfTextTween(_perfTexts[i]);
-        //     
-        //     return _timingPoints[i];
-        // }
-        //
-        // Debug.LogError("Error evaluating QTE, somehow frame count was higher than sum of timings??? current frame count is " + _frameCount);
-        return -1;
+        int score = _timingPoints[_ringData.CollisionCount];
+        Debug.Log("score " + score);
+        return score;
     }
 
     public void SetSortingOrder(int value)
@@ -98,22 +88,24 @@ public class QTE : MonoBehaviour
         _target.GetComponent<SpriteRenderer>().sortingOrder += value * 3;
     }
 
-    void PerfTextTween(GameObject prefab)
+    void PerfTextTween(int count)
     {
-        GameObject perfTxt = Instantiate(prefab, perfTextSpawnPoints[0].position, Quaternion.identity, perfTextSpawnPoints[0]);
-        RectTransform rt = perfTxt.GetComponent<RectTransform>();
-        TextMeshProUGUI text = rt.GetComponent<TextMeshProUGUI>();
+        GameObject perfTxt = Instantiate(_perfText, transform.position + Vector3.up * .5f, Quaternion.identity);
+        perfTxt.GetComponent<Animator>().SetTrigger(Enum.GetNames(typeof(PerfNames))[count]);
+        Destroy(perfTxt, 1.5f);
+        // RectTransform rt = perfTxt.GetComponent<RectTransform>();
+        // TextMeshProUGUI text = rt.GetComponent<TextMeshProUGUI>();
 
         // Move and rotate
-        rt.localEulerAngles = new Vector3(0, 0, Random.Range(-1f, 1f) * 15);
-        rt.DOAnchorPosY(rt.anchoredPosition.y + 130, .65f).SetEase(Ease.Linear);
-        
-        // Fade sequence
-        Sequence s = DOTween.Sequence();
-        text.color = new Color(text.color.r, text.color.b, text.color.b, 0);
-        s.Append(text.DOFade(1, .15f));
-        s.AppendInterval(.3f);
-        s.Append(text.DOFade(0, .2f));
+        // rt.localEulerAngles = new Vector3(0, 0, Random.Range(-1f, 1f) * 15);
+        // rt.DOAnchorPosY(rt.anchoredPosition.y + 130, .65f).SetEase(Ease.Linear);
+        //
+        // // Fade sequence
+        // Sequence s = DOTween.Sequence();
+        // text.color = new Color(text.color.r, text.color.b, text.color.b, 0);
+        // s.Append(text.DOFade(1, .15f));
+        // s.AppendInterval(.3f);
+        // s.Append(text.DOFade(0, .2f));
     }
 
     void Miss()
@@ -161,3 +153,5 @@ public class QTE : MonoBehaviour
         Destroy(transform.parent.gameObject, .6f);
     }
 }
+
+public enum PerfNames { Mauvais, Bon, Super, Excellent, Parfait }

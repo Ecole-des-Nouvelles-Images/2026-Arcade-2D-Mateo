@@ -157,6 +157,7 @@ public class QTEManager : MonoBehaviour
         spawnPos += offset;
         
         GameObject qteGo = Instantiate(_qtePrefab, spawnPos, Quaternion.identity);
+        qteGo.name = "QTE" + _qteToSpawn;
         QTE qte = qteGo.transform.GetChild(0).GetComponent<QTE>();
         
         qte.data = data;
